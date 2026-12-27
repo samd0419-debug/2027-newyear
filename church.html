@@ -848,41 +848,63 @@
           } catch (e) {}
         },
 
-        // Scene 1 전용: 별빛 크리스탈 차임 (무거운 저음 없이 맑은 고음 펜타토닉)
+      // Scene 1 전용: 연말 분위기 〈올드 랭 사인〉 오르골 연주 (G Major)
         startStarlightChimes() {
           if (!this.enabled) return;
           this.init();
           if (!this.ctx || this.chimeTimer) return;
 
-          const notes = [1046.50, 1174.66, 1318.51, 1567.98, 1760.00, 1975.53];
+          // "오랫동안 사귀었던 정든 내 친구여~" (멜로디 + 박자 + 따뜻한 저음 화음)
+          const melody = [
+            { f: 587.33, b: 1.0, h: null },    // D5
+            { f: 783.99, b: 1.5, h: 196.00 },  // G5 (G3)
+            { f: 783.99, b: 0.5, h: null },    // G5
+            { f: 783.99, b: 1.0, h: null },    // G5
+            { f: 987.77, b: 1.0, h: 246.94 },  // B5 (B3)
+            { f: 880.00, b: 1.5, h: 293.66 },  // A5 (D4)
+            { f: 783.99, b: 0.5, h: null },    // G5
+            { f: 880.00, b: 1.0, h: null },    // A5
+            { f: 987.77, b: 1.0, h: 293.66 },  // B5 (D4)
+            { f: 783.99, b: 1.5, h: 196.00 },  // G5 (G3)
+            { f: 783.99, b: 0.5, h: null },    // G5
+            { f: 987.77, b: 1.0, h: null },    // B5
+            { f: 1174.66, b: 1.0, h: 246.94 }, // D6 (B3)
+            { f: 1318.51, b: 3.5, h: 261.63 }  // E6 (C4) - 긴 여운
+          ];
 
-          const triggerSingleChime = () => {
+          const beatMs = 680; // 잔잔한 연말 오르골 템포
+          let step = 0;
+
+          const playNextNote = () => {
             if (!this.enabled || state !== 'SCENE1' || !this.ctx) {
               this.stopStarlightChimes();
               return;
             }
+            const note = melody[step % melody.length];
+            step++;
+
             try {
               const now = this.ctx.currentTime;
-              const freq = notes[Math.floor(Math.random() * notes.length)];
+              const dur = Math.max(1.2, (note.b * beatMs) / 1000 + 0.7);
 
+              // 오르골 맑은 메인 음 + 2배음 반짝임
               const osc1 = this.ctx.createOscillator();
               const osc2 = this.ctx.createOscillator();
               const g1 = this.ctx.createGain();
               const g2 = this.ctx.createGain();
 
               osc1.type = 'sine';
-              osc1.frequency.setValueAtTime(freq, now);
-              osc2.type = 'sine';
-              osc2.frequency.setValueAtTime(freq * 2, now);
+              osc1.frequency.setValueAtTime(note.f, now);
+              osc2.type = 'triangle';
+              osc2.frequency.setValueAtTime(note.f * 2, now);
 
-              const peak = 0.045 + Math.random() * 0.025;
               g1.gain.setValueAtTime(0.0001, now);
-              g1.gain.exponentialRampToValueAtTime(peak, now + 0.025);
-              g1.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+              g1.gain.exponentialRampToValueAtTime(0.075, now + 0.02);
+              g1.gain.exponentialRampToValueAtTime(0.0001, now + dur);
 
               g2.gain.setValueAtTime(0.0001, now);
-              g2.gain.exponentialRampToValueAtTime(peak * 0.22, now + 0.02);
-              g2.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+              g2.gain.exponentialRampToValueAtTime(0.014, now + 0.015);
+              g2.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.55);
 
               osc1.connect(g1);
               osc2.connect(g2);
@@ -891,14 +913,31 @@
 
               osc1.start(now);
               osc2.start(now);
-              osc1.stop(now + 1.85);
-              osc2.stop(now + 1.15);
+              osc1.stop(now + dur + 0.05);
+              osc2.stop(now + dur * 0.6);
+
+              // 박자 포인트에 부드러운 저음 받침
+              if (note.h) {
+                const oscH = this.ctx.createOscillator();
+                const gH = this.ctx.createGain();
+                oscH.type = 'sine';
+                oscH.frequency.setValueAtTime(note.h, now);
+                gH.gain.setValueAtTime(0.0001, now);
+                gH.gain.exponentialRampToValueAtTime(0.03, now + 0.08);
+                gH.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.4);
+                oscH.connect(gH);
+                gH.connect(this.masterGain);
+                oscH.start(now);
+                oscH.stop(now + dur + 0.45);
+              }
             } catch (e) {}
 
-            this.chimeTimer = setTimeout(triggerSingleChime, 900 + Math.random() * 1300);
+            // 한 프레이즈가 끝나면 1초 쉬었다가 다시 잔잔하게 반복
+            const delay = note.b * beatMs + (step % melody.length === 0 ? 1000 : 0);
+            this.chimeTimer = setTimeout(playNextNote, delay);
           };
 
-          triggerSingleChime();
+          playNextNote();
         },
 
         stopStarlightChimes() {
