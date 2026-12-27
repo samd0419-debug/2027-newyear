@@ -15,12 +15,6 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="675" />
 
-  <!--
-    [방문자 수 모니터링: Google Analytics 4 (GA4) 설정 방법]
-    1. https://analytics.google.com 에서 무료 계정 및 웹 스트림을 생성합니다.
-    2. 발급된 측정 ID(G-XXXXXXXXXX)를 복사합니다.
-    3. 아래 스크립트 블록의 주석을 해제하고 G-XXXXXXXXXX 두 곳을 본인 ID로 바꾸세요.
-  
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-JW1SNJWG9J"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -28,7 +22,6 @@
     gtag('js', new Date());
     gtag('config', 'G-JW1SNJWG9J');
   </script>
-  -->
 
   <!-- 웹 폰트: Pretendard & Noto Sans KR -->
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -654,27 +647,38 @@
           </div>
         </div>
 
-        <!-- Scene 5 전용: 일출을 가리지 않는 컴팩트 하단 버튼 -->
-        <div id="replayWrap" class="scene-block scene-hidden hidden" style="text-align: center;">
-          <div class="action-row">
-            <button id="replayBtn" type="button" class="glass-pill action-btn action-btn-secondary">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e6c88a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="1 4 1 10 7 10"></polyline>
-                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
-              </svg>
-              <span>처음부터 다시 보기</span>
-            </button>
-
-            <button id="openShareModalBtn" type="button" class="glass-pill action-btn action-btn-gold">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="18" cy="5" r="3"></circle>
-                <circle cx="6" cy="12" r="3"></circle>
-                <circle cx="18" cy="19" r="3"></circle>
-                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-              </svg>
-              <span>내 이름으로 보내기</span>
-            </button>
+        <!-- Scene 5 전용: 하단 바로 입력 & 공유 박스 -->
+        <div id="replayWrap" class="scene-block scene-hidden hidden" style="pointer-events:auto;width:100%;max-width:400px;margin:0 auto 6px;">
+          <div style="background:rgba(10,16,34,0.82);border:1px solid rgba(243,213,141,0.42);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;padding:14px 16px;box-shadow:0 12px 36px rgba(0,0,0,0.55);text-align:center;">
+            <p style="margin:0 0 10px;font-size:13px;font-weight:600;color:#f3d58d;letter-spacing:0.02em;">
+              나도 내 이름으로 새해 인사 보내기
+            </p>
+            <div style="display:flex;gap:8px;margin-bottom:8px;">
+              <input id="inlineNameInput" type="text" maxlength="16" placeholder="여기에 내 이름을 입력하세요"
+                style="flex:1;min-width:0;border-radius:11px;background:rgba(255,255,255,0.95);border:1px solid rgba(243,213,141,0.5);padding:10px 12px;font-size:14px;color:#060a17;font-family:inherit;outline:none;user-select:text;-webkit-user-select:text;touch-action:manipulation;" />
+              <button id="inlineShareBtn" type="button"
+                style="flex-shrink:0;border:none;border-radius:11px;padding:10px 16px;background:linear-gradient(135deg,#f5dc99,#e2b552);color:#060a17;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px rgba(243,213,141,0.35);">
+                보내기
+              </button>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-top:4px;">
+              <button id="replayBtn" type="button"
+                style="background:none;border:none;color:rgba(248,250,252,0.68);font-size:12px;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:4px 2px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f3d58d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="1 4 1 10 7 10"></polyline>
+                  <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                </svg>
+                <span>처음부터 다시 보기</span>
+              </button>
+              <button id="inlineCopyBtn" type="button"
+                style="background:none;border:none;color:#f3d58d;font-size:12px;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:4px 2px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>링크만 복사</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -2573,10 +2577,12 @@
         }
       }
 
+   if (openShareModalBtn) {
       openShareModalBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         openShareModal();
       });
+    }
 
       closeShareModalBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -2641,6 +2647,50 @@ const introOverlay = document.getElementById('introOverlay');
         }, { once: true });
       }
 
+const inlineNameInput = document.getElementById('inlineNameInput');
+      const inlineShareBtn = document.getElementById('inlineShareBtn');
+      const inlineCopyBtn = document.getElementById('inlineCopyBtn');
+
+      if (inlineShareBtn && inlineNameInput) {
+        inlineShareBtn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const name = inlineNameInput.value.trim();
+          if (!name) {
+            showToast('보내는 분 이름을 먼저 입력해 주세요.');
+            inlineNameInput.focus();
+            return;
+          }
+          const shareUrl = buildShareUrl(name);
+          const shareText = `${name}님이 수원제일교회 2027 새해 축복 카드를 보냈습니다. 별을 탭해 열어보세요.`;
+
+          if (navigator.share) {
+            try {
+              await navigator.share({
+                title: document.title,
+                text: shareText,
+                url: shareUrl
+              });
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+          if (copyToClipboard(shareUrl)) {
+            showToast(`${name}님 이름으로 링크가 복사되었습니다. 카톡에 붙여넣으세요.`);
+          }
+        });
+      }
+
+      if (inlineCopyBtn && inlineNameInput) {
+        inlineCopyBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const name = inlineNameInput.value.trim() || currentSender;
+          const shareUrl = buildShareUrl(name);
+          if (copyToClipboard(shareUrl)) {
+            showToast(`${name}님 이름으로 링크가 복사되었습니다.`);
+          }
+        });
+      }
       window.onload = function () {
         resizeCanvas();
         requestAnimationFrame(animate);
