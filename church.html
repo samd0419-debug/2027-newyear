@@ -1,0 +1,2433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>2027 새해 축복 카드가 도착했습니다</title>
+  <meta name="theme-color" content="#040714" />
+
+  <!-- 카카오톡 / SNS 링크 미리보기 (Open Graph) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2027 새해 축복 카드가 도착했습니다" />
+  <meta property="og:description" content="하나님이 창조하신 온 우주에서 당신에게 전하는 2027년 새해 축복 메시지" />
+  <!-- 썸네일 이미지를 올리실 경우 아래 주석을 해제하고 GitHub Pages 이미지 주소를 넣어주세요 -->
+  <!-- <meta property="og:image" content="https://본인아이디.github.io/저장소명/thumbnail.png" /> -->
+
+  <!--
+    [방문자 수 모니터링: Google Analytics 4 (GA4) 설정 방법]
+    1. https://analytics.google.com 에서 무료 계정 및 속성을 생성합니다.
+    2. 데이터 스트림(웹)에서 발급된 측정 ID(G-XXXXXXXXXX)를 복사합니다.
+    3. 아래 스크립트 블록의 주석을 해제하고 G-XXXXXXXXXX 두 곳을 본인 ID로 바꾸면 실시간 접속자와 누적 조회수를 확인할 수 있습니다.
+  -->
+  <!--
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+
+  <!-- 웹 폰트: Pretendard & Noto Sans KR Fallback -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <style>
+    /* Paperlogy Web Font */
+    @font-face {
+      font-family: 'Paperlogy';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Paperlogy';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Paperlogy';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --navy-deep: #040714;
+      --navy-mid: #0c1733;
+      --gold-light: #f4d58d;
+      --gold-mid: #d4af37;
+      --warm-white: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
+      background-color: var(--navy-deep);
+      color: var(--warm-white);
+      font-family: 'Paperlogy', 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* 전체 화면 60fps 캔버스 */
+    #cosmicCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      touch-action: none;
+    }
+
+    /* UI 오버레이 레이어 */
+    .ui-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: max(18px, env(safe-area-inset-top)) 20px max(26px, env(safe-area-inset-bottom));
+    }
+
+    /* 상단 HUD */
+    .hud-header {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hud-spacer {
+      width: 40px;
+    }
+
+    /* 반투명 글래스 필 */
+    .glass-pill {
+      background: rgba(12, 23, 51, 0.56);
+      border: 1px solid rgba(244, 213, 141, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 9999px;
+    }
+
+    .progress-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+    }
+
+    .hud-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(244, 213, 141, 0.25);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hud-dot.active {
+      width: 22px;
+      background: linear-gradient(90deg, #fff8df, #d4af37);
+      box-shadow: 0 0 12px rgba(244, 213, 141, 0.78);
+    }
+
+    .hud-dot.passed {
+      background: rgba(244, 213, 141, 0.65);
+    }
+
+    .audio-btn {
+      pointer-events: auto;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .audio-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* 메인 콘텐츠 컨테이너 */
+    .stage-container {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    .top-message-area {
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    .bottom-message-area {
+      position: relative;
+      width: 100%;
+    }
+
+    /* 씬 전환 애니메이션 */
+    .scene-block {
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scene-hidden {
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(6px);
+      pointer-events: none;
+    }
+    .scene-visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0px);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .flex-center-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 8px;
+    }
+
+    /* 캡션 필 */
+    .caption-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      margin-bottom: 14px;
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .icon-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+    }
+
+    /* 텍스트 스타일 */
+    .headline-main {
+      margin: 0 0 20px;
+      font-size: clamp(20px, 5.4vw, 25px);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--warm-white);
+      text-shadow: 0 2px 22px rgba(4, 7, 20, 0.92), 0 0 36px rgba(4, 7, 20, 0.72);
+      word-break: keep-all;
+    }
+
+    .headline-scene5 {
+      margin: 0 0 16px;
+      font-size: clamp(20px, 5.4vw, 25px);
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--warm-white);
+      text-shadow: 0 2px 22px rgba(4, 7, 20, 0.92), 0 0 36px rgba(4, 7, 20, 0.72);
+      word-break: keep-all;
+    }
+
+    .gold-gradient {
+      background: linear-gradient(135deg, #fffdf5 0%, #f4d58d 45%, #d4af37 85%, #ffefc2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* 서명 */
+    .signature-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .sig-line-l {
+      width: 28px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(244, 213, 141, 0.72));
+    }
+
+    .sig-line-r {
+      width: 28px;
+      height: 1px;
+      background: linear-gradient(270deg, transparent, rgba(244, 213, 141, 0.72));
+    }
+
+    .signature-text {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--gold-light);
+      text-shadow: 0 2px 18px rgba(4, 7, 20, 0.9);
+    }
+
+    /* 하단 힌트 버튼 */
+    .hint-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      color: var(--warm-white);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.25s ease;
+    }
+    .hint-btn:active {
+      transform: scale(0.95);
+    }
+    .hint-btn.disabled-hint {
+      pointer-events: none;
+      opacity: 0.8;
+      animation: none;
+    }
+
+    .hint-float {
+      animation: hintPulse 2.6s ease-in-out infinite;
+    }
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.82; transform: translateY(0px); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+
+    /* Scene 1 사운드 안내 */
+    .sound-guide {
+      margin: 12px 0 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      color: rgba(248, 250, 252, 0.58);
+    }
+
+    /* Scene 5 하단 액션 바 */
+    .action-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+    }
+
+    .action-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .action-btn:active {
+      transform: scale(0.95);
+    }
+
+    .action-btn-secondary {
+      color: rgba(248, 250, 252, 0.9);
+    }
+    .action-btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .action-btn-gold {
+      color: var(--gold-light);
+      background: rgba(244, 213, 141, 0.12);
+    }
+    .action-btn-gold:hover {
+      background: rgba(244, 213, 141, 0.2);
+    }
+
+    /* 릴레이 공유 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(4, 7, 20, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-backdrop.visible {
+      opacity: 1;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      border-radius: 20px;
+      background: rgba(12, 23, 51, 0.96);
+      border: 1px solid rgba(244, 213, 141, 0.32);
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      text-align: left;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold-light);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      border-radius: 9999px;
+      color: rgba(248, 250, 252, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .modal-desc {
+      margin: 0 0 16px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: rgba(248, 250, 252, 0.72);
+    }
+
+    .input-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(244, 213, 141, 0.88);
+      margin-bottom: 6px;
+    }
+
+    .name-input {
+      width: 100%;
+      border-radius: 12px;
+      background: rgba(4, 7, 20, 0.82);
+      border: 1px solid rgba(244, 213, 141, 0.3);
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--warm-white);
+      font-family: inherit;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .name-input:focus {
+      border-color: var(--gold-light);
+    }
+    .name-input::placeholder {
+      color: rgba(248, 250, 252, 0.35);
+    }
+
+    .preview-box {
+      border-radius: 12px;
+      background: rgba(4, 7, 20, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .preview-label {
+      font-size: 11px;
+      color: rgba(248, 250, 252, 0.55);
+    }
+
+    .preview-sig {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--gold-light);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-primary-gold {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      background: linear-gradient(90deg, #f4d58d, #d4af37);
+      color: #040714;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .btn-primary-gold:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary-dark {
+      width: 100%;
+      border-radius: 12px;
+      padding: 11px 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(244, 213, 141, 0.25);
+      color: var(--warm-white);
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .btn-secondary-dark:active {
+      transform: scale(0.98);
+    }
+
+    /* 토스트 메시지 */
+    .toast-pill {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      padding: 9px 16px;
+      font-size: 12px;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+    .toast-pill.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- 전체 화면 60fps 캔버스 -->
+  <canvas id="cosmicCanvas"></canvas>
+
+  <!-- UI 오버레이 -->
+  <div class="ui-layer">
+    <!-- 상단 HUD: 5-dot 프로그레스 + 사운드 토글 -->
+    <header class="hud-header">
+      <div class="hud-spacer"></div>
+
+      <nav aria-label="진행 단계" class="glass-pill progress-nav">
+        <span id="dot-1" class="hud-dot active"></span>
+        <span id="dot-2" class="hud-dot"></span>
+        <span id="dot-3" class="hud-dot"></span>
+        <span id="dot-4" class="hud-dot"></span>
+        <span id="dot-5" class="hud-dot"></span>
+      </nav>
+
+      <button id="audioToggleBtn" type="button" aria-label="사운드 켜기 또는 끄기" class="glass-pill audio-btn">
+        <svg id="iconAudioOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="iconAudioOff" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.6;">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </header>
+
+    <!-- 중앙/하단 씬별 타이포그래피 & 인터랙션 -->
+    <div class="stage-container">
+      <!-- 상단 메시지 영역 (Scene 5 일출 문구 전용) -->
+      <div class="top-message-area">
+        <div id="scene5Text" class="scene-block scene-hidden flex-center-col">
+          <div class="glass-pill caption-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <span>2027 임마누엘 · 새해 축복</span>
+          </div>
+
+          <h1 class="headline-scene5">
+            2027년에도 떠오르는 밝은 태양처럼<br/>
+            <span class="gold-gradient">주님의 은혜와 평강이 가득한 한 해 되세요.</span>
+          </h1>
+
+          <div class="signature-row">
+            <span class="sig-line-l"></span>
+            <p id="signatureText" class="signature-text">조성일 드림</p>
+            <span class="sig-line-r"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 하단 영역: Scene 1~4 문구 및 힌트 / Scene 5 하단 버튼 -->
+      <div class="bottom-message-area">
+        <div id="storyTextBlock" class="scene-block scene-visible flex-center-col" style="padding-bottom: 14px;">
+          <div class="glass-pill caption-pill">
+            <span id="captionIconSlot" class="icon-slot">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
+              </svg>
+            </span>
+            <span id="sceneCaptionText">창조의 빛이 머무는 곳</span>
+          </div>
+
+          <h2 id="sceneHeadline" class="headline-main">
+            하나님이 창조하신 온 우주,<br/>수많은 별들 중에
+          </h2>
+
+          <div class="flex-center-col">
+            <button id="sceneHintBtn" type="button" class="glass-pill hint-btn hint-float">
+              <span id="hintIconSlot" class="icon-slot">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <circle cx="12" cy="12" r="8" stroke-dasharray="3 3"></circle>
+                </svg>
+              </span>
+              <span id="sceneHintText">빛나는 별을 탭하세요</span>
+            </button>
+
+            <p id="soundGuideNote" class="sound-guide">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color: rgba(244, 213, 141, 0.78);">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <span>소리를 켜고 감상해 보세요</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Scene 5 전용: 일출을 가리지 않는 컴팩트 하단 버튼 -->
+        <div id="replayWrap" class="scene-block scene-hidden hidden" style="text-align: center;">
+          <div class="action-row">
+            <button id="replayBtn" type="button" class="glass-pill action-btn action-btn-secondary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f4d58d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+              <span>처음부터 다시 보기</span>
+            </button>
+
+            <button id="openShareModalBtn" type="button" class="glass-pill action-btn action-btn-gold">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              <span>내 이름으로 보내기</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 릴레이 공유 모달 (다크 글래스) -->
+  <div id="shareModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2L11 13"></path>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+          <span>내 이름으로 새해 축복 보내기</span>
+        </div>
+        <button id="closeShareModalBtn" type="button" aria-label="닫기" class="modal-close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <p class="modal-desc">
+        이름을 입력하면 마지막 일출 화면의 서명이 바뀐 나만의 새해 축복 카드 링크가 만들어집니다.
+      </p>
+
+      <label for="senderNameInput" class="input-label">보내는 사람 이름</label>
+      <input id="senderNameInput" type="text" maxlength="16" placeholder="이름을 입력하세요" class="name-input" />
+
+      <div class="preview-box">
+        <span class="preview-label">서명 미리보기</span>
+        <span id="signaturePreview" class="preview-sig">조성일 드림</span>
+      </div>
+
+      <div class="modal-actions">
+        <button id="nativeShareBtn" type="button" class="btn-primary-gold">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span>카톡 / 링크 공유하기</span>
+        </button>
+
+        <button id="copyLinkBtn" type="button" class="btn-secondary-dark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f4d58d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>링크 복사하기</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toastMsg" class="glass-pill toast-pill">
+    링크가 복사되었습니다. 카톡에 붙여넣어 보내보세요.
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+       * 1. DOM 요소 및 미니멀 SVG 라인 아이콘 사전 (1.6px stroke, 이모지 0개)
+       * ======================================================================= */
+      const canvas = document.getElementById('cosmicCanvas');
+      const ctx = canvas.getContext('2d');
+      const storyTextBlock = document.getElementById('storyTextBlock');
+      const captionIconSlot = document.getElementById('captionIconSlot');
+      const sceneCaptionText = document.getElementById('sceneCaptionText');
+      const sceneHeadline = document.getElementById('sceneHeadline');
+      const sceneHintBtn = document.getElementById('sceneHintBtn');
+      const hintIconSlot = document.getElementById('hintIconSlot');
+      const sceneHintText = document.getElementById('sceneHintText');
+      const soundGuideNote = document.getElementById('soundGuideNote');
+      const scene5Text = document.getElementById('scene5Text');
+      const signatureText = document.getElementById('signatureText');
+      const replayWrap = document.getElementById('replayWrap');
+      const replayBtn = document.getElementById('replayBtn');
+      const openShareModalBtn = document.getElementById('openShareModalBtn');
+      const shareModal = document.getElementById('shareModal');
+      const closeShareModalBtn = document.getElementById('closeShareModalBtn');
+      const senderNameInput = document.getElementById('senderNameInput');
+      const signaturePreview = document.getElementById('signaturePreview');
+      const nativeShareBtn = document.getElementById('nativeShareBtn');
+      const copyLinkBtn = document.getElementById('copyLinkBtn');
+      const toastMsg = document.getElementById('toastMsg');
+      const audioToggleBtn = document.getElementById('audioToggleBtn');
+      const iconAudioOn = document.getElementById('iconAudioOn');
+      const iconAudioOff = document.getElementById('iconAudioOff');
+
+      const dots = [
+        document.getElementById('dot-1'),
+        document.getElementById('dot-2'),
+        document.getElementById('dot-3'),
+        document.getElementById('dot-4'),
+        document.getElementById('dot-5')
+      ];
+
+      const SVG_ICONS = {
+        // 캡션용 (14px)
+        star: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path></svg>',
+        globeRotate: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3.6 9h16.8"></path><path d="M3.6 15h16.8"></path><path d="M12 3a14.5 14.5 0 0 0 0 18"></path><path d="M12 3a14.5 14.5 0 0 1 0 18"></path></svg>',
+        mapPin: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>',
+        heartCompass: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>',
+
+        // 힌트 버튼용 (16px)
+        tapCircle: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"></circle></svg>',
+        swipeLR: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 8 3 12 7 16"></polyline><polyline points="17 8 21 12 17 16"></polyline><line x1="3" y1="12" x2="21" y2="12"></line></svg>',
+        compass: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>',
+        target: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><line x1="22" y1="12" x2="18" y2="12"></line><line x1="6" y1="12" x2="2" y2="12"></line><line x1="12" y1="6" x2="12" y2="2"></line><line x1="12" y1="22" x2="12" y2="18"></line></svg>',
+        mapPinLg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>'
+      };
+
+      /* =======================================================================
+       * 2. Web Audio API 합성 사운드 엔진 (별빛 크리스탈 차임 & 일출 오르골)
+       * ======================================================================= */
+      const SoundEngine = {
+        ctx: null,
+        enabled: true,
+        masterGain: null,
+        chimeTimer: null,
+        spinNodes: null,
+        activeNodes: [],
+
+        init() {
+          try {
+            if (this.ctx) {
+              if (this.ctx.state === 'suspended') {
+                this.ctx.resume().catch(() => {});
+              }
+              return;
+            }
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            this.ctx = new AudioCtx();
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.value = this.enabled ? 0.72 : 0;
+            this.masterGain.connect(this.ctx.destination);
+          } catch (e) {}
+        },
+
+        // Scene 1 전용: 별빛 크리스탈 차임 (무거운 저음 없이 맑은 고음 펜타토닉)
+        startStarlightChimes() {
+          if (!this.enabled) return;
+          this.init();
+          if (!this.ctx || this.chimeTimer) return;
+
+          const notes = [1046.50, 1174.66, 1318.51, 1567.98, 1760.00, 1975.53];
+
+          const triggerSingleChime = () => {
+            if (!this.enabled || state !== 'SCENE1' || !this.ctx) {
+              this.stopStarlightChimes();
+              return;
+            }
+            try {
+              const now = this.ctx.currentTime;
+              const freq = notes[Math.floor(Math.random() * notes.length)];
+
+              const osc1 = this.ctx.createOscillator();
+              const osc2 = this.ctx.createOscillator();
+              const g1 = this.ctx.createGain();
+              const g2 = this.ctx.createGain();
+
+              osc1.type = 'sine';
+              osc1.frequency.setValueAtTime(freq, now);
+              osc2.type = 'sine';
+              osc2.frequency.setValueAtTime(freq * 2, now);
+
+              const peak = 0.045 + Math.random() * 0.025;
+              g1.gain.setValueAtTime(0.0001, now);
+              g1.gain.exponentialRampToValueAtTime(peak, now + 0.025);
+              g1.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+
+              g2.gain.setValueAtTime(0.0001, now);
+              g2.gain.exponentialRampToValueAtTime(peak * 0.22, now + 0.02);
+              g2.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+
+              osc1.connect(g1);
+              osc2.connect(g2);
+              g1.connect(this.masterGain);
+              g2.connect(this.masterGain);
+
+              osc1.start(now);
+              osc2.start(now);
+              osc1.stop(now + 1.85);
+              osc2.stop(now + 1.15);
+            } catch (e) {}
+
+            this.chimeTimer = setTimeout(triggerSingleChime, 900 + Math.random() * 1300);
+          };
+
+          triggerSingleChime();
+        },
+
+        stopStarlightChimes() {
+          if (this.chimeTimer) {
+            clearTimeout(this.chimeTimer);
+            this.chimeTimer = null;
+          }
+        },
+
+        // Scene 1 -> 2: 밝은 크리스탈 차임 + 하이퍼스페이스 워프
+        playWarpSFX(duration = 1.1) {
+          if (!this.enabled) return;
+          this.init();
+          if (!this.ctx) return;
+          try {
+            const now = this.ctx.currentTime;
+
+            [880, 1318.5, 1760].forEach((freq, idx) => {
+              const osc = this.ctx.createOscillator();
+              const g = this.ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now + idx * 0.04);
+              g.gain.setValueAtTime(0.0001, now + idx * 0.04);
+              g.gain.exponentialRampToValueAtTime(0.065, now + idx * 0.04 + 0.02);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.04 + 0.65);
+              osc.connect(g);
+              g.connect(this.masterGain);
+              osc.start(now + idx * 0.04);
+              osc.stop(now + idx * 0.04 + 0.7);
+            });
+
+            const bufferSize = Math.floor(this.ctx.sampleRate * duration);
+            const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+              data[i] = (Math.random() * 2 - 1) * 0.45;
+            }
+            const noise = this.ctx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = this.ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.Q.setValueAtTime(2.0, now);
+            filter.frequency.setValueAtTime(180, now);
+            filter.frequency.exponentialRampToValueAtTime(1950, now + duration * 0.5);
+            filter.frequency.exponentialRampToValueAtTime(220, now + duration);
+
+            const nGain = this.ctx.createGain();
+            nGain.gain.setValueAtTime(0.0001, now);
+            nGain.gain.exponentialRampToValueAtTime(0.16, now + duration * 0.45);
+            nGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            noise.connect(filter);
+            filter.connect(nGain);
+            nGain.connect(this.masterGain);
+            noise.start(now);
+          } catch (e) {}
+        },
+
+        // Scene 2 -> 3: 속도 반응형 지구 회전 효과음
+        startSpinSound() {
+          if (!this.enabled) return;
+          this.init();
+          if (!this.ctx || this.spinNodes) return;
+          try {
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(260, now);
+
+            const filter = this.ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(600, now);
+
+            const gain = this.ctx.createGain();
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.08, now + 0.15);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(this.masterGain);
+            osc.start(now);
+
+            this.spinNodes = { osc, filter, gain };
+          } catch (e) {}
+        },
+
+        updateSpinSound(angularSpeed) {
+          if (!this.spinNodes || !this.ctx || !this.enabled) return;
+          try {
+            const now = this.ctx.currentTime;
+            const clamped = Math.min(18, Math.max(0, angularSpeed));
+            const targetFreq = 120 + clamped * 22;
+            const targetGain = Math.min(0.09, 0.008 + clamped * 0.005);
+            this.spinNodes.osc.frequency.setTargetAtTime(targetFreq, now, 0.04);
+            this.spinNodes.gain.gain.setTargetAtTime(targetGain, now, 0.04);
+          } catch (e) {}
+        },
+
+        stopSpinSound() {
+          if (!this.spinNodes || !this.ctx) return;
+          try {
+            const now = this.ctx.currentTime;
+            const { osc, gain } = this.spinNodes;
+            gain.gain.cancelScheduledValues(now);
+            gain.gain.setValueAtTime(Math.max(0.0001, gain.gain.value), now);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+            osc.stop(now + 0.3);
+          } catch (e) {}
+          this.spinNodes = null;
+        },
+
+        // 대한민국 락온 / 탭 골든 차임
+        playLockChime() {
+          if (!this.enabled) return;
+          this.init();
+          if (!this.ctx) return;
+          try {
+            const now = this.ctx.currentTime;
+            [587.33, 880.0, 1174.66].forEach((freq, idx) => {
+              const osc = this.ctx.createOscillator();
+              const g = this.ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now + idx * 0.055);
+              g.gain.setValueAtTime(0.0001, now + idx * 0.055);
+              g.gain.exponentialRampToValueAtTime(0.075, now + idx * 0.055 + 0.02);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.055 + 0.75);
+              osc.connect(g);
+              g.connect(this.masterGain);
+              osc.start(now + idx * 0.055);
+              osc.stop(now + idx * 0.055 + 0.8);
+            });
+          } catch (e) {}
+        },
+
+        // Scene 4 -> 5: 구름 돌파 효과음
+        playCloudDiveSFX(duration = 1.05) {
+          if (!this.enabled) return;
+          this.init();
+          if (!this.ctx) return;
+          try {
+            const now = this.ctx.currentTime;
+
+            const ping = this.ctx.createOscillator();
+            const pGain = this.ctx.createGain();
+            ping.type = 'sine';
+            ping.frequency.setValueAtTime(1046.5, now);
+            pGain.gain.setValueAtTime(0.0001, now);
+            pGain.gain.exponentialRampToValueAtTime(0.08, now + 0.015);
+            pGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
+            ping.connect(pGain);
+            pGain.connect(this.masterGain);
+            ping.start(now);
+            ping.stop(now + 0.55);
+
+            const bufferSize = Math.floor(this.ctx.sampleRate * duration);
+            const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+              data[i] = (Math.random() * 2 - 1) * 0.45;
+            }
+            const noise = this.ctx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = this.ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(1500, now);
+            filter.frequency.exponentialRampToValueAtTime(240, now + duration);
+
+            const nGain = this.ctx.createGain();
+            nGain.gain.setValueAtTime(0.0001, now);
+            nGain.gain.exponentialRampToValueAtTime(0.15, now + duration * 0.35);
+            nGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            noise.connect(filter);
+            filter.connect(nGain);
+            nGain.connect(this.masterGain);
+            noise.start(now);
+          } catch (e) {}
+        },
+
+        // Scene 5: 따뜻한 일출 패드 + "and a Happy New Year!" (G Major) 첼레스타/오르골
+        playSunriseAndMelody() {
+          this.stopScene5Audio();
+          if (!this.enabled) return;
+          this.init();
+          if (!this.ctx) return;
+          try {
+            const now = this.ctx.currentTime;
+
+            [98.0, 146.83, 196.0, 246.94, 293.66].forEach((freq, idx) => {
+              const osc = this.ctx.createOscillator();
+              const g = this.ctx.createGain();
+              osc.type = idx < 2 ? 'triangle' : 'sine';
+              osc.frequency.setValueAtTime(freq, now);
+              g.gain.setValueAtTime(0.0001, now);
+              g.gain.exponentialRampToValueAtTime(0.025, now + 1.1 + idx * 0.1);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + 6.4);
+              osc.connect(g);
+              g.connect(this.masterGain);
+              osc.start(now);
+              osc.stop(now + 6.6);
+              this.activeNodes.push(osc);
+            });
+
+            const delay = this.ctx.createDelay(0.5);
+            delay.delayTime.setValueAtTime(0.24, now);
+            const fbGain = this.ctx.createGain();
+            fbGain.gain.setValueAtTime(0.3, now);
+            const wetGain = this.ctx.createGain();
+            wetGain.gain.setValueAtTime(0.34, now);
+
+            delay.connect(fbGain);
+            fbGain.connect(delay);
+            delay.connect(wetGain);
+            wetGain.connect(this.masterGain);
+
+            const playCelesta = (freq, startTime, duration, vol = 0.11) => {
+              const osc1 = this.ctx.createOscillator();
+              const osc2 = this.ctx.createOscillator();
+              const g = this.ctx.createGain();
+              const g2 = this.ctx.createGain();
+
+              osc1.type = 'sine';
+              osc1.frequency.setValueAtTime(freq, startTime);
+              osc2.type = 'triangle';
+              osc2.frequency.setValueAtTime(freq * 2, startTime);
+              g2.gain.setValueAtTime(0.16, startTime);
+
+              g.gain.setValueAtTime(0.0001, startTime);
+              g.gain.exponentialRampToValueAtTime(vol, startTime + 0.015);
+              g.gain.exponentialRampToValueAtTime(vol * 0.4, startTime + 0.2);
+              g.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+              osc1.connect(g);
+              osc2.connect(g2);
+              g2.connect(g);
+              g.connect(this.masterGain);
+              g.connect(delay);
+
+              osc1.start(startTime);
+              osc2.start(startTime);
+              osc1.stop(startTime + duration + 0.05);
+              osc2.stop(startTime + duration + 0.05);
+              this.activeNodes.push(osc1, osc2);
+            };
+
+            const playChord = (freqs, startTime, duration, vol = 0.03) => {
+              freqs.forEach((f) => {
+                const osc = this.ctx.createOscillator();
+                const g = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(f, startTime);
+                g.gain.setValueAtTime(0.0001, startTime);
+                g.gain.exponentialRampToValueAtTime(vol, startTime + 0.06);
+                g.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+                osc.connect(g);
+                g.connect(this.masterGain);
+                osc.start(startTime);
+                osc.stop(startTime + duration + 0.05);
+                this.activeNodes.push(osc);
+              });
+            };
+
+            // "and a Happy New Year!" (G Major: D5-D5-E5-A5-F#5-G5)
+            const beat = 60 / 96;
+            const t0 = now + 0.75;
+
+            playCelesta(587.33, t0, beat * 0.85, 0.095);
+            playCelesta(587.33, t0 + beat * 0.5, beat * 0.85, 0.10);
+
+            const tHap = t0 + beat * 1.0;
+            playCelesta(659.25, tHap, beat * 1.25, 0.12);
+            playChord([130.81, 196.0, 246.94, 329.63], tHap, beat * 1.35, 0.028);
+
+            const tPy = t0 + beat * 2.0;
+            playCelesta(880.0, tPy, beat * 1.25, 0.12);
+            playChord([110.0, 196.0, 261.63, 329.63], tPy, beat * 1.35, 0.028);
+
+            const tNew = t0 + beat * 3.0;
+            playCelesta(739.99, tNew, beat * 1.25, 0.12);
+            playChord([146.83, 220.0, 261.63, 369.99], tNew, beat * 1.35, 0.03);
+
+            const tYear = t0 + beat * 4.0;
+            playCelesta(783.99, tYear, beat * 3.8, 0.135);
+            playChord([98.0, 146.83, 196.0, 246.94], tYear, beat * 3.8, 0.035);
+
+            // Gmaj9 아르페지오 쉬머
+            [392.0, 493.88, 587.33, 739.99, 880.0, 1567.98].forEach((f, idx) => {
+              playCelesta(f, tYear + 0.08 + idx * 0.085, 2.2, 0.045);
+            });
+          } catch (e) {}
+        },
+
+        stopScene5Audio() {
+          this.activeNodes.forEach((node) => {
+            try { node.stop(); } catch (e) {}
+          });
+          this.activeNodes = [];
+        },
+
+        toggle() {
+          this.enabled = !this.enabled;
+          this.init();
+          try {
+            if (this.masterGain && this.ctx) {
+              this.masterGain.gain.setTargetAtTime(this.enabled ? 0.72 : 0, this.ctx.currentTime, 0.06);
+            }
+          } catch (e) {}
+          if (this.enabled && state === 'SCENE1') {
+            this.startStarlightChimes();
+          } else if (!this.enabled) {
+            this.stopStarlightChimes();
+            this.stopSpinSound();
+            this.stopScene5Audio();
+          }
+          iconAudioOn.classList.toggle('hidden', !this.enabled);
+          iconAudioOff.classList.toggle('hidden', this.enabled);
+        }
+      };
+
+      audioToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        SoundEngine.toggle();
+      });
+
+      /* =======================================================================
+       * 3. 캔버스 안전 리사이즈 (iOS Safari / 카톡 인앱 브라우저 0px 방지)
+       * ======================================================================= */
+      let W = Math.max(window.innerWidth || 0, document.documentElement.clientWidth || 0, 390);
+      let H = Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 0, 844);
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resizeCanvas() {
+        const nextW = window.innerWidth || document.documentElement.clientWidth || 390;
+        const nextH = window.innerHeight || document.documentElement.clientHeight || 844;
+        if (nextW <= 0 || nextH <= 0) return;
+        W = nextW;
+        H = nextH;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+      if (typeof ResizeObserver !== 'undefined') {
+        try {
+          new ResizeObserver(resizeCanvas).observe(document.documentElement);
+        } catch (e) {}
+      }
+      resizeCanvas();
+
+      /* =======================================================================
+       * 4. 지리 데이터 (3D 지구본 대륙 & 고정밀 베지어 한반도 실루엣)
+       * ======================================================================= */
+      const CONTINENTS = [
+        [[-9,37],[-4,43],[2,47],[10,54],[20,55],[30,60],[45,67],[70,72],[105,74],[140,70],[168,65],[160,55],[142,52],[135,44],[129,41],[126,38],[121,39],[118,35],[122,30],[114,22],[108,16],[104,10],[100,6],[98,16],[88,22],[78,8],[72,20],[62,25],[56,26],[48,30],[36,34],[28,37],[23,38],[15,40],[12,44],[5,43],[-5,36]],
+        [[-17,15],[-15,25],[-6,35],[10,37],[25,32],[33,31],[43,12],[51,11],[41,-2],[40,-15],[33,-26],[20,-35],[15,-26],[12,-12],[9,4],[-8,5],[-16,12]],
+        [[-166,65],[-140,70],[-110,70],[-80,68],[-60,52],[-66,44],[-75,35],[-81,25],[-83,30],[-97,26],[-97,18],[-87,14],[-79,9],[-85,11],[-105,20],[-117,32],[-124,42],[-130,54],[-150,60],[-162,55]],
+        [[-78,9],[-62,10],[-50,2],[-35,-6],[-38,-14],[-42,-23],[-52,-34],[-65,-43],[-68,-54],[-74,-52],[-72,-35],[-71,-18],[-81,-5],[-79,2]],
+        [[114,-22],[122,-18],[131,-12],[136,-12],[142,-11],[146,-18],[153,-28],[150,-37],[140,-38],[130,-32],[115,-34],[113,-26]],
+        [[-52,60],[-42,60],[-22,70],[-18,81],[-45,83],[-65,76],[-55,68]],
+        [[130,31],[133,34],[136,34],[140,36],[141,40],[145,44],[141,45],[139,39],[135,36],[131,34]],
+        [[130.6,42.3],[129.8,41.4],[129.1,40.4],[127.6,39.4],[127.4,38.9],[128.6,37.8],[129.5,36.1],[129.1,35.1],[127.8,34.6],[126.3,34.4],[126.4,35.6],[126.6,36.6],[126.2,36.8],[126.6,37.5],[125.0,38.1],[125.5,38.8],[124.4,39.9],[126.2,40.8],[128.1,41.8],[129.4,42.4]]
+      ];
+
+      const CITY_LIGHTS = [
+        [127.0,37.5],[129.0,35.1],[126.9,35.1],[139.7,35.7],[135.5,34.7],
+        [121.5,31.2],[116.4,39.9],[114.1,22.3],[103.8,1.3],[77.2,28.6],
+        [72.8,19.1],[55.3,25.2],[37.6,55.7],[28.9,41.0],[13.4,52.5],
+        [2.3,48.8],[-0.1,51.5],[-3.7,40.4],[-74.0,40.7],[-87.6,41.8],
+        [-118.2,34.0],[-122.4,37.7],[-99.1,19.4],[-46.6,-23.5],[151.2,-33.9]
+      ];
+
+      // Scene 4용 부드러운 큐빅 베지어 한반도 + 제주도 Path2D (기준 좌표계 220x280)
+      const KOREA_MAINLAND_PATH = new Path2D(
+        'M 164 14 ' +
+        'C 168 18, 169 24, 164 29 ' +
+        'C 158 35, 152 44, 150 56 ' +
+        'C 148 68, 145 76, 134 84 ' +
+        'C 122 92, 110 96, 106 104 ' +
+        'C 103 110, 114 120, 124 134 ' +
+        'C 135 150, 146 168, 148 188 ' +
+        'C 150 206, 144 224, 130 236 ' +
+        'C 118 246, 102 248, 90 252 ' +
+        'C 80 255, 72 256, 68 253 ' +
+        'C 66 250, 74 242, 78 234 ' +
+        'C 82 224, 80 214, 82 204 ' +
+        'C 84 196, 78 192, 72 188 ' +
+        'C 68 185, 74 179, 82 176 ' +
+        'C 88 174, 86 166, 78 162 ' +
+        'C 66 158, 50 156, 44 148 ' +
+        'C 40 142, 48 134, 56 126 ' +
+        'C 62 120, 62 112, 58 106 ' +
+        'C 52 98, 40 96, 38 88 ' +
+        'C 37 82, 48 74, 62 68 ' +
+        'C 76 62, 82 54, 88 44 ' +
+        'C 94 36, 102 42, 110 46 ' +
+        'C 118 50, 122 44, 122 38 ' +
+        'C 122 32, 134 32, 144 24 ' +
+        'C 152 18, 158 10, 164 14 Z'
+      );
+
+      const JEJU_ISLAND_PATH = new Path2D(
+        'M 74 268 C 74 264, 92 263, 94 267 C 96 271, 78 273, 74 268 Z'
+      );
+
+      /* =======================================================================
+       * 5. 별, 보케, 유성, 구름, 부유 빛 입자, 스파클 초기화
+       * ======================================================================= */
+      const stars = [];
+      for (let i = 0; i < 210; i++) {
+        stars.push({
+          x: Math.random(),
+          y: Math.random(),
+          z: 0.25 + Math.random() * 0.75,
+          r: 0.55 + Math.random() * 1.4,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.8 + Math.random() * 2.0,
+          gold: Math.random() < 0.25
+        });
+      }
+
+      const bokehOrbs = [];
+      for (let i = 0; i < 12; i++) {
+        bokehOrbs.push({
+          x: Math.random(),
+          y: Math.random(),
+          r: 18 + Math.random() * 38,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.3 + Math.random() * 0.4
+        });
+      }
+
+      let shootingStar = null;
+      let nextMeteorTime = performance.now() + 2600;
+
+      const CLOUDS = [];
+      for (let i = 0; i < 24; i++) {
+        CLOUDS.push({
+          lon: Math.random() * 360 - 180,
+          lat: Math.random() * 120 - 60,
+          size: 0.08 + Math.random() * 0.14,
+          alpha: 0.12 + Math.random() * 0.18
+        });
+      }
+
+      const goldenMotes = [];
+      for (let i = 0; i < 36; i++) {
+        goldenMotes.push({
+          x: Math.random(),
+          y: Math.random(),
+          r: 0.9 + Math.random() * 2.0,
+          vy: 0.015 + Math.random() * 0.025,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      const sparkles = [];
+      function spawnSparkles(x, y, count = 16) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 0.8 + Math.random() * 3.0;
+          sparkles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: 0.022 + Math.random() * 0.022,
+            size: 1.2 + Math.random() * 2.1
+          });
+        }
+      }
+
+      /* =======================================================================
+       * 6. 5단계 씬 상태 머신 & UI 업데이트 (일반 교회 성도용 문구)
+       * ======================================================================= */
+      let state = 'SCENE1';
+      let stateStartTime = performance.now();
+
+      const KOREA_LON_RAD = (127.8 * Math.PI) / 180;
+      let globeLon = -0.65;
+      let prevGlobeLon = globeLon;
+
+      let isDragging = false;
+      let dragStartX = 0;
+      let lastDragX = 0;
+      let spinStartLon = 0;
+      let spinTargetLon = 0;
+      const SPIN_DURATION = 2.6;
+      const TAP_COOLDOWN_MS = 450;
+
+      function updateDots(activeIdx) {
+        dots.forEach((dot, i) => {
+          dot.classList.remove('active', 'passed');
+          if (i + 1 === activeIdx) dot.classList.add('active');
+          else if (i + 1 < activeIdx) dot.classList.add('passed');
+        });
+      }
+
+      function setStoryUI(captionIconKey, captionText, headlineHtml, hintIconKey, hintText, interactiveHint = true) {
+        storyTextBlock.classList.remove('scene-visible');
+        storyTextBlock.classList.add('scene-hidden');
+
+        setTimeout(() => {
+          captionIconSlot.innerHTML = SVG_ICONS[captionIconKey] || SVG_ICONS.star;
+          sceneCaptionText.textContent = captionText;
+          sceneHeadline.innerHTML = headlineHtml;
+          hintIconSlot.innerHTML = SVG_ICONS[hintIconKey] || SVG_ICONS.tapCircle;
+          sceneHintText.textContent = hintText;
+
+          if (interactiveHint) {
+            sceneHintBtn.classList.remove('disabled-hint');
+            sceneHintBtn.classList.add('hint-float');
+          } else {
+            sceneHintBtn.classList.add('disabled-hint');
+            sceneHintBtn.classList.remove('hint-float');
+          }
+
+          storyTextBlock.classList.remove('scene-hidden');
+          storyTextBlock.classList.add('scene-visible');
+        }, 200);
+      }
+
+      function launchEarthSpin(direction = 1) {
+        if (state !== 'SCENE2') return;
+        isDragging = false;
+        spinStartLon = globeLon;
+
+        const twoPi = Math.PI * 2;
+        const baseDiff = ((KOREA_LON_RAD - spinStartLon) % twoPi + twoPi) % twoPi;
+        const extraRevs = 2; // 2.5~3바퀴 회전 후 대한민국 정중앙 자동 정지
+        if (direction >= 0) {
+          spinTargetLon = spinStartLon + baseDiff + twoPi * extraRevs;
+        } else {
+          spinTargetLon = spinStartLon - (twoPi - baseDiff) - twoPi * extraRevs;
+        }
+
+        transitionTo('SPINNING');
+      }
+
+      function transitionTo(nextState) {
+        state = nextState;
+        stateStartTime = performance.now();
+
+        if (nextState === 'SCENE1') {
+          SoundEngine.stopSpinSound();
+          SoundEngine.stopScene5Audio();
+          updateDots(1);
+          scene5Text.classList.add('scene-hidden');
+          scene5Text.classList.remove('scene-visible');
+          replayWrap.classList.add('scene-hidden', 'hidden');
+          replayWrap.classList.remove('scene-visible');
+          storyTextBlock.classList.remove('hidden');
+          soundGuideNote.classList.remove('hidden');
+          setStoryUI(
+            'star',
+            '창조의 빛이 머무는 곳',
+            '하나님이 창조하신 온 우주,<br/>수많은 별들 중에',
+            'tapCircle',
+            '빛나는 별을 탭하세요',
+            true
+          );
+          if (SoundEngine.ctx && SoundEngine.enabled) {
+            SoundEngine.startStarlightChimes();
+          }
+        } else if (nextState === 'WARP') {
+          SoundEngine.stopStarlightChimes();
+          SoundEngine.playWarpSFX(1.1);
+          soundGuideNote.classList.add('hidden');
+          storyTextBlock.classList.remove('scene-visible');
+          storyTextBlock.classList.add('scene-hidden');
+        } else if (nextState === 'SCENE2') {
+          updateDots(2);
+          globeLon = -0.65;
+          prevGlobeLon = globeLon;
+          setStoryUI(
+            'globeRotate',
+            '2026 에벤에셀 · 여기까지 도우셨네',
+            '푸른 별 지구,<br/>2026년도 하나님의 인도하심이 있었죠.',
+            'swipeLR',
+            '지구를 좌우로 돌려보세요',
+            true
+          );
+        } else if (nextState === 'SPINNING') {
+          SoundEngine.startSpinSound();
+          setStoryUI(
+            'globeRotate',
+            '2026 에벤에셀 · 여기까지 도우셨네',
+            '푸른 별 지구,<br/>2026년도 하나님의 인도하심이 있었죠.',
+            'compass',
+            '대한민국으로 향하는 중...',
+            false
+          );
+        } else if (nextState === 'SCENE3') {
+          updateDots(3);
+          SoundEngine.stopSpinSound();
+          SoundEngine.playLockChime();
+          setStoryUI(
+            'mapPin',
+            '주님의 시선이 머무는 곳 · 대한민국',
+            '지구 한 바퀴를 돌아 멈춘 곳,<br/>바로 여기.',
+            'target',
+            '반짝이는 한반도를 탭하세요',
+            true
+          );
+        } else if (nextState === 'ZOOM_TO_MAP') {
+          SoundEngine.playLockChime();
+          storyTextBlock.classList.remove('scene-visible');
+          storyTextBlock.classList.add('scene-hidden');
+        } else if (nextState === 'SCENE4') {
+          updateDots(4);
+          setStoryUI(
+            'heartCompass',
+            '믿음의 동역자 · 같은 하늘 아래',
+            '그 넓은 세상 속,<br/>주님 안에서 함께 걸어가는 우리.',
+            'mapPinLg',
+            '지도를 탭하세요',
+            true
+          );
+        } else if (nextState === 'CLOUD_DIVE') {
+          SoundEngine.playCloudDiveSFX(1.05);
+          storyTextBlock.classList.remove('scene-visible');
+          storyTextBlock.classList.add('scene-hidden');
+        } else if (nextState === 'SCENE5') {
+          updateDots(5);
+          storyTextBlock.classList.add('hidden');
+          SoundEngine.playSunriseAndMelody();
+
+          setTimeout(() => {
+            if (state !== 'SCENE5') return;
+            scene5Text.classList.remove('scene-hidden');
+            scene5Text.classList.add('scene-visible');
+          }, 500);
+
+          setTimeout(() => {
+            if (state !== 'SCENE5') return;
+            replayWrap.classList.remove('hidden');
+            requestAnimationFrame(() => {
+              replayWrap.classList.remove('scene-hidden');
+              replayWrap.classList.add('scene-visible');
+            });
+          }, 1400);
+        }
+      }
+
+      /* =======================================================================
+       * 7. 포인터 / 터치 인터랙션 (Scene 3 & 4 엄격한 탭 게이트 적용)
+       * ======================================================================= */
+      sceneHintBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if ((state === 'SCENE3' || state === 'SCENE4') && performance.now() - stateStartTime < TAP_COOLDOWN_MS) {
+          return;
+        }
+        const rect = sceneHintBtn.getBoundingClientRect();
+        spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+
+        if (state === 'SCENE1') {
+          transitionTo('WARP');
+        } else if (state === 'SCENE2') {
+          launchEarthSpin(1);
+        } else if (state === 'SCENE3') {
+          transitionTo('ZOOM_TO_MAP');
+        } else if (state === 'SCENE4') {
+          transitionTo('CLOUD_DIVE');
+        }
+      });
+
+      replayBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        transitionTo('SCENE1');
+      });
+
+      let pointerDownX = 0;
+      let pointerDownY = 0;
+      let pointerDownState = '';
+
+      canvas.addEventListener('pointerdown', (e) => {
+        pointerDownX = e.clientX;
+        pointerDownY = e.clientY;
+        pointerDownState = state;
+
+        if (state === 'SCENE1') {
+          if (SoundEngine.enabled && !SoundEngine.chimeTimer) {
+            SoundEngine.startStarlightChimes();
+          }
+        } else if (state === 'SCENE2') {
+          isDragging = true;
+          dragStartX = e.clientX;
+          lastDragX = e.clientX;
+          try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (state === 'SCENE2' && isDragging) {
+          const dx = e.clientX - lastDragX;
+          lastDragX = e.clientX;
+          globeLon -= dx * 0.009;
+
+          const totalDx = e.clientX - dragStartX;
+          if (Math.abs(totalDx) >= 20) {
+            const dir = totalDx > 0 ? -1 : 1;
+            spawnSparkles(e.clientX, e.clientY, 12);
+            launchEarthSpin(dir);
+          }
+        }
+      });
+
+      canvas.addEventListener('pointerup', (e) => {
+        const moveDist = Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY);
+
+        if (state === 'SCENE2') {
+          isDragging = false;
+          // 스와이프 대신 지구를 가볍게 탭해도 회전 시작 (어르신/초보자 배려)
+          if (pointerDownState === 'SCENE2' && moveDist < 18) {
+            const globeCx = W * 0.5;
+            const globeCy = H * 0.42;
+            const hitRadius = Math.min(W, H) * 0.36;
+            if (Math.hypot(e.clientX - globeCx, e.clientY - globeCy) <= hitRadius) {
+              spawnSparkles(e.clientX, e.clientY, 14);
+              launchEarthSpin(1);
+            }
+          }
+          return;
+        }
+
+        // 이전 씬에서 누르고 있던 제스처로 다음 씬이 스킵되는 현상 원천 차단
+        if (pointerDownState !== state) return;
+
+        if (moveDist < 18) {
+          if (state === 'SCENE1') {
+            spawnSparkles(e.clientX, e.clientY, 16);
+            transitionTo('WARP');
+          } else if (state === 'SCENE3') {
+            if (performance.now() - stateStartTime < TAP_COOLDOWN_MS) return;
+            const globeCx = W * 0.5;
+            const globeCy = H * 0.42;
+            const hitRadius = Math.min(W, H) * 0.36;
+            if (Math.hypot(e.clientX - globeCx, e.clientY - globeCy) <= hitRadius) {
+              spawnSparkles(e.clientX, e.clientY, 18);
+              transitionTo('ZOOM_TO_MAP');
+            }
+          } else if (state === 'SCENE4') {
+            if (performance.now() - stateStartTime < TAP_COOLDOWN_MS) return;
+            const mapCx = W * 0.5;
+            const mapCy = H * 0.42;
+            const hitRadius = Math.min(W, H) * 0.36;
+            if (Math.hypot(e.clientX - mapCx, e.clientY - mapCy) <= hitRadius) {
+              spawnSparkles(e.clientX, e.clientY, 18);
+              transitionTo('CLOUD_DIVE');
+            }
+          }
+        }
+      });
+
+      /* =======================================================================
+       * 8. 60fps 캔버스 렌더링 함수들
+       * ======================================================================= */
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      // 배경 우주 + 성운 + 보케 + 별 + 유성
+      function drawStarfield(now, time, warpFactor = 0, alpha = 1) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.42, 10, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
+        bgGrad.addColorStop(0, '#0c1733');
+        bgGrad.addColorStop(0.55, '#070d20');
+        bgGrad.addColorStop(1, '#040714');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // 은은한 골드 보케 (Scene 1)
+        if (state === 'SCENE1' && warpFactor === 0) {
+          for (let i = 0; i < bokehOrbs.length; i++) {
+            const b = bokehOrbs[i];
+            const bx = b.x * W + Math.sin(time * b.speed + b.phase) * 14;
+            const by = b.y * H + Math.cos(time * b.speed + b.phase) * 10;
+            const ba = 0.03 + 0.025 * Math.sin(time * 0.9 + b.phase);
+            const g = ctx.createRadialGradient(bx, by, 0, bx, by, b.r);
+            g.addColorStop(0, `rgba(244, 213, 141, ${ba})`);
+            g.addColorStop(1, 'rgba(4, 7, 20, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(bx, by, b.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        const cx = W * 0.5;
+        const cy = H * 0.42;
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const sx = s.x * W;
+          const sy = s.y * H;
+          const twinkle = 0.42 + 0.58 * Math.sin(time * s.speed + s.phase);
+
+          if (warpFactor > 0.02) {
+            const dx = sx - cx;
+            const dy = sy - cy;
+            const dist = Math.hypot(dx, dy) || 1;
+            const streakLen = (20 + dist * 0.58) * warpFactor * s.z;
+            const ex = sx + (dx / dist) * streakLen;
+            const ey = sy + (dy / dist) * streakLen;
+
+            ctx.strokeStyle = s.gold
+              ? `rgba(244, 213, 141, ${twinkle * 0.9})`
+              : `rgba(224, 238, 255, ${twinkle * 0.85})`;
+            ctx.lineWidth = s.r * (1 + warpFactor * 0.85);
+            ctx.beginPath();
+            ctx.moveTo(sx, sy);
+            ctx.lineTo(ex, ey);
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = s.gold
+              ? `rgba(244, 213, 141, ${twinkle})`
+              : `rgba(235, 244, 255, ${twinkle * 0.9})`;
+            ctx.beginPath();
+            ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Scene 1 유성
+        if (state === 'SCENE1' && warpFactor === 0) {
+          if (!shootingStar && now > nextMeteorTime) {
+            shootingStar = {
+              x: W * (0.2 + Math.random() * 0.7),
+              y: H * (0.06 + Math.random() * 0.25),
+              vx: -(5 + Math.random() * 4),
+              vy: 2.5 + Math.random() * 2.5,
+              life: 1
+            };
+            nextMeteorTime = now + 4200 + Math.random() * 3500;
+          }
+          if (shootingStar) {
+            shootingStar.x += shootingStar.vx;
+            shootingStar.y += shootingStar.vy;
+            shootingStar.life -= 0.025;
+            if (shootingStar.life <= 0) {
+              shootingStar = null;
+            } else {
+              const grad = ctx.createLinearGradient(
+                shootingStar.x, shootingStar.y,
+                shootingStar.x - shootingStar.vx * 10, shootingStar.y - shootingStar.vy * 10
+              );
+              grad.addColorStop(0, `rgba(255, 248, 224, ${shootingStar.life})`);
+              grad.addColorStop(1, 'rgba(244, 213, 141, 0)');
+              ctx.strokeStyle = grad;
+              ctx.lineWidth = 1.6;
+              ctx.beginPath();
+              ctx.moveTo(shootingStar.x, shootingStar.y);
+              ctx.lineTo(shootingStar.x - shootingStar.vx * 10, shootingStar.y - shootingStar.vy * 10);
+              ctx.stroke();
+            }
+          }
+        }
+
+        ctx.restore();
+      }
+
+      // Scene 1: 중앙 4각 샴페인 골드 별 + 동심원 아우라 링
+      function drawHeroStar(time, scale = 1, alpha = 1) {
+        const cx = W * 0.5;
+        const cy = H * 0.42;
+        const pulse = 1 + 0.08 * Math.sin(time * 2.6);
+        const r = Math.min(W, H) * 0.068 * pulse * scale;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        for (let i = 0; i < 2; i++) {
+          const p = (time * 0.35 + i * 0.5) % 1;
+          ctx.strokeStyle = `rgba(244, 213, 141, ${(1 - p) * 0.28})`;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r * (1.2 + p * 2.6), 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        const halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * 4.2);
+        halo.addColorStop(0, 'rgba(255, 248, 224, 0.58)');
+        halo.addColorStop(0.28, 'rgba(244, 213, 141, 0.24)');
+        halo.addColorStop(0.65, 'rgba(212, 175, 55, 0.06)');
+        halo.addColorStop(1, 'rgba(4, 7, 20, 0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 4.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.translate(cx, cy);
+        ctx.fillStyle = '#fff9e6';
+        ctx.shadowColor = 'rgba(244, 213, 141, 0.95)';
+        ctx.shadowBlur = 24;
+
+        ctx.beginPath();
+        ctx.moveTo(0, -r * 1.65);
+        ctx.quadraticCurveTo(r * 0.14, -r * 0.14, r * 1.65, 0);
+        ctx.quadraticCurveTo(r * 0.14, r * 0.14, 0, r * 1.65);
+        ctx.quadraticCurveTo(-r * 0.14, r * 0.14, -r * 1.65, 0);
+        ctx.quadraticCurveTo(-r * 0.14, -r * 0.14, 0, -r * 1.65);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      // Scene 2 & 3: 3D 지구본
+      function drawEarth3D(time, radiusScale = 1, alpha = 1, lockPulse = 0) {
+        const cx = W * 0.5;
+        const cy = H * 0.42;
+        const R = Math.min(W, H) * 0.31 * radiusScale;
+        if (R <= 2) return;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        // 푸른-골드 대기 광채
+        const atmo = ctx.createRadialGradient(cx, cy, R * 0.88, cx, cy, R * 1.38);
+        atmo.addColorStop(0, 'rgba(92, 178, 255, 0.44)');
+        atmo.addColorStop(0.45, 'rgba(244, 213, 141, 0.14)');
+        atmo.addColorStop(1, 'rgba(4, 7, 20, 0)');
+        ctx.fillStyle = atmo;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R * 1.38, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.clip();
+
+        const ocean = ctx.createRadialGradient(cx - R * 0.32, cy - R * 0.28, R * 0.08, cx, cy, R * 1.15);
+        ocean.addColorStop(0, '#2a7de1');
+        ocean.addColorStop(0.52, '#12408a');
+        ocean.addColorStop(1, '#061533');
+        ctx.fillStyle = ocean;
+        ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+        const tilt = 0.26;
+        const cosTilt = Math.cos(tilt);
+        const sinTilt = Math.sin(tilt);
+
+        function project(lonDeg, latDeg) {
+          const lon = (lonDeg * Math.PI) / 180 - globeLon;
+          const lat = (latDeg * Math.PI) / 180;
+          const x = Math.cos(lat) * Math.sin(lon);
+          const y0 = Math.sin(lat);
+          const z0 = Math.cos(lat) * Math.cos(lon);
+          const y = y0 * cosTilt - z0 * sinTilt;
+          const z = y0 * sinTilt + z0 * cosTilt;
+          return { x: cx + x * R, y: cy - y * R, z };
+        }
+
+        for (let c = 0; c < CONTINENTS.length; c++) {
+          const poly = CONTINENTS[c];
+          const isKorea = (c === CONTINENTS.length - 1);
+          let visibleCount = 0;
+          const pts = [];
+
+          for (let i = 0; i < poly.length; i++) {
+            const p = project(poly[i][0], poly[i][1]);
+            if (p.z > -0.05) visibleCount++;
+            pts.push(p);
+          }
+          if (visibleCount < 3) continue;
+
+          ctx.beginPath();
+          for (let i = 0; i < pts.length; i++) {
+            if (i === 0) ctx.moveTo(pts[i].x, pts[i].y);
+            else ctx.lineTo(pts[i].x, pts[i].y);
+          }
+          ctx.closePath();
+
+          if (isKorea) {
+            ctx.fillStyle = 'rgba(244, 213, 141, 0.9)';
+            ctx.strokeStyle = '#fff8df';
+            ctx.lineWidth = 1.2;
+            ctx.fill();
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = 'rgba(54, 150, 138, 0.56)';
+            ctx.strokeStyle = 'rgba(130, 215, 210, 0.22)';
+            ctx.lineWidth = 0.7;
+            ctx.fill();
+            ctx.stroke();
+          }
+        }
+
+        for (let i = 0; i < CLOUDS.length; i++) {
+          const cl = CLOUDS[i];
+          const p = project(cl.lon + time * 1.4, cl.lat);
+          if (p.z > 0.15) {
+            ctx.fillStyle = `rgba(235, 246, 255, ${cl.alpha * p.z})`;
+            ctx.beginPath();
+            ctx.ellipse(p.x, p.y, R * cl.size * p.z, R * cl.size * 0.42 * p.z, 0.15, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        const shadow = ctx.createRadialGradient(cx - R * 0.42, cy - R * 0.32, R * 0.45, cx + R * 0.18, cy + R * 0.18, R * 1.25);
+        shadow.addColorStop(0, 'rgba(4, 7, 20, 0)');
+        shadow.addColorStop(0.65, 'rgba(4, 7, 20, 0.35)');
+        shadow.addColorStop(1, 'rgba(3, 6, 16, 0.86)');
+        ctx.fillStyle = shadow;
+        ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+        for (let i = 0; i < CITY_LIGHTS.length; i++) {
+          const p = project(CITY_LIGHTS[i][0], CITY_LIGHTS[i][1]);
+          if (p.z > 0.12) {
+            const nightFactor = Math.max(0, (p.x - (cx - R * 0.1)) / R);
+            if (nightFactor > 0.15) {
+              ctx.fillStyle = `rgba(244, 213, 141, ${Math.min(0.85, nightFactor * 0.75 * p.z)})`;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, 1.4, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+
+        if (lockPulse > 0) {
+          const kp = project(127.8, 36.5);
+          if (kp.z > 0) {
+            ctx.strokeStyle = `rgba(244, 213, 141, ${(1 - lockPulse) * 0.9})`;
+            ctx.lineWidth = 2.0;
+            ctx.beginPath();
+            ctx.arc(kp.x, kp.y, 6 + lockPulse * R * 0.55, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.fillStyle = `rgba(255, 248, 224, ${1 - lockPulse * 0.5})`;
+            ctx.beginPath();
+            ctx.arc(kp.x, kp.y, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        ctx.strokeStyle = 'rgba(150, 212, 255, 0.38)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R - 0.8, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.restore();
+        ctx.restore();
+      }
+
+      // Scene 4: 고정밀 한반도 + 제주도 + 울릉도/독도 + 레이더 펄스
+      function drawKoreaHighlight(time, alpha = 1, zoomScale = 1) {
+        const cx = W * 0.5;
+        const cy = H * 0.42;
+        const mapScale = Math.min(W, H) * 0.21 * zoomScale;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        ctx.strokeStyle = 'rgba(244, 213, 141, 0.11)';
+        ctx.lineWidth = 0.8;
+        [0.85, 1.35, 1.85].forEach((mult) => {
+          ctx.beginPath();
+          ctx.arc(cx, cy, mapScale * mult, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+        ctx.beginPath();
+        ctx.moveTo(cx - mapScale * 2.15, cy);
+        ctx.lineTo(cx + mapScale * 2.15, cy);
+        ctx.moveTo(cx, cy - mapScale * 2.15);
+        ctx.lineTo(cx, cy + mapScale * 2.15);
+        ctx.stroke();
+
+        for (let i = 0; i < 3; i++) {
+          const p = (time * 0.42 + i * 0.33) % 1;
+          const r = mapScale * (0.28 + p * 1.55);
+          ctx.strokeStyle = `rgba(244, 213, 141, ${(1 - p) * 0.45})`;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        const svgScale = (mapScale * 2.25) / 280;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(svgScale, svgScale);
+        ctx.translate(-110, -140);
+
+        ctx.shadowColor = 'rgba(244, 213, 141, 0.72)';
+        ctx.shadowBlur = 22;
+
+        const fillGrad = ctx.createLinearGradient(110, 14, 110, 273);
+        fillGrad.addColorStop(0, 'rgba(244, 213, 141, 0.28)');
+        fillGrad.addColorStop(0.5, 'rgba(212, 175, 55, 0.20)');
+        fillGrad.addColorStop(1, 'rgba(255, 244, 204, 0.32)');
+
+        ctx.fillStyle = fillGrad;
+        ctx.strokeStyle = '#f4d58d';
+        ctx.lineWidth = 1.85 / svgScale;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+
+        ctx.fill(KOREA_MAINLAND_PATH);
+        ctx.stroke(KOREA_MAINLAND_PATH);
+        ctx.fill(JEJU_ISLAND_PATH);
+        ctx.stroke(JEJU_ISLAND_PATH);
+
+        // 울릉도 & 독도 금빛 포인트
+        ctx.shadowColor = 'rgba(255, 244, 204, 0.95)';
+        ctx.shadowBlur = 10;
+        ctx.fillStyle = '#fff6d6';
+        ctx.beginPath();
+        ctx.arc(168, 156, 2.0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(178, 160, 1.35, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+
+        const beacon = 0.75 + 0.25 * Math.sin(time * 3.0);
+        ctx.fillStyle = `rgba(255, 245, 210, ${beacon * 0.36})`;
+        ctx.beginPath();
+        ctx.arc(110, 166, 9.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(110, 166, 4.0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+
+        ctx.fillStyle = 'rgba(244, 213, 141, 0.78)';
+        ctx.font = '400 11px Paperlogy, Pretendard, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('36.5° N  ·  127.8° E', cx, cy + mapScale * 1.48);
+
+        ctx.restore();
+      }
+
+      // CLOUD_DIVE: 구름층 돌파
+      function drawCloudDive(progress) {
+        const cx = W * 0.5;
+        const cy = H * 0.45;
+        ctx.save();
+
+        for (let i = 0; i < 10; i++) {
+          const p = (progress * 1.6 + i * 0.1) % 1;
+          const r = Math.max(W, H) * (0.08 + p * 0.95);
+          const alpha = Math.sin(p * Math.PI) * 0.28 * (1 - progress * 0.35);
+          const grad = ctx.createRadialGradient(cx, cy, r * 0.65, cx, cy, r);
+          grad.addColorStop(0, 'rgba(255, 245, 224, 0)');
+          grad.addColorStop(0.55, `rgba(244, 213, 141, ${alpha})`);
+          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (progress > 0.68) {
+          const flash = (progress - 0.68) / 0.32;
+          ctx.fillStyle = `rgba(255, 232, 185, ${flash * 0.45})`;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        ctx.restore();
+      }
+
+      // Scene 5: 2027 황금빛 일출 & 바다 윤슬
+      function drawSunrise(time, riseProgress) {
+        const p = easeOutCubic(Math.min(1, riseProgress));
+        const horizonY = H * 0.62;
+        const sunX = W * 0.5;
+        const sunR = Math.min(W, H) * 0.115;
+        const sunY = horizonY + sunR * 0.85 - p * (sunR * 1.85);
+
+        const sky = ctx.createLinearGradient(0, 0, 0, horizonY);
+        sky.addColorStop(0, '#040714');
+        sky.addColorStop(0.38, `rgba(${Math.round(18 + 42 * p)}, ${Math.round(22 + 28 * p)}, ${Math.round(62 + 34 * p)}, 1)`);
+        sky.addColorStop(0.74, `rgba(${Math.round(68 + 150 * p)}, ${Math.round(44 + 78 * p)}, ${Math.round(78 + 32 * p)}, 1)`);
+        sky.addColorStop(1, `rgba(${Math.round(142 + 113 * p)}, ${Math.round(88 + 116 * p)}, ${Math.round(72 + 64 * p)}, 1)`);
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, horizonY + 2);
+
+        ctx.save();
+        for (let i = 0; i < 45; i++) {
+          const s = stars[i];
+          const sy = s.y * horizonY * 0.65;
+          const a = (1 - p * 0.72) * (0.35 + 0.65 * Math.sin(time * s.speed + s.phase));
+          if (a > 0.04) {
+            ctx.fillStyle = `rgba(255, 245, 220, ${a})`;
+            ctx.beginPath();
+            ctx.arc(s.x * W, sy, s.r * 0.85, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, W, horizonY);
+        ctx.clip();
+
+        const glow = ctx.createRadialGradient(sunX, sunY, sunR * 0.2, sunX, sunY, sunR * 4.5);
+        glow.addColorStop(0, `rgba(255, 248, 218, ${0.78 * p})`);
+        glow.addColorStop(0.3, `rgba(244, 213, 141, ${0.44 * p})`);
+        glow.addColorStop(0.65, `rgba(232, 128, 76, ${0.18 * p})`);
+        glow.addColorStop(1, 'rgba(4, 7, 20, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, sunR * 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        const sunGrad = ctx.createRadialGradient(sunX, sunY - sunR * 0.15, sunR * 0.1, sunX, sunY, sunR);
+        sunGrad.addColorStop(0, '#ffffff');
+        sunGrad.addColorStop(0.55, '#fff4cc');
+        sunGrad.addColorStop(1, '#f3b963');
+        ctx.fillStyle = sunGrad;
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        const sea = ctx.createLinearGradient(0, horizonY, 0, H);
+        sea.addColorStop(0, `rgba(${Math.round(52 + 82 * p)}, ${Math.round(38 + 48 * p)}, ${Math.round(58 + 24 * p)}, 1)`);
+        sea.addColorStop(0.35, '#0e1933');
+        sea.addColorStop(1, '#040714');
+        ctx.fillStyle = sea;
+        ctx.fillRect(0, horizonY, W, H - horizonY);
+
+        const hLine = ctx.createLinearGradient(0, horizonY, W, horizonY);
+        hLine.addColorStop(0, 'rgba(244, 213, 141, 0)');
+        hLine.addColorStop(0.5, `rgba(255, 242, 200, ${0.78 * p})`);
+        hLine.addColorStop(1, 'rgba(244, 213, 141, 0)');
+        ctx.fillStyle = hLine;
+        ctx.fillRect(0, horizonY - 1, W, 2.2);
+
+        // 바다 윤슬
+        ctx.save();
+        const rows = 26;
+        for (let i = 0; i < rows; i++) {
+          const ratio = i / rows;
+          const y = horizonY + 5 + Math.pow(ratio, 1.45) * (H - horizonY - 12);
+          const wave = Math.sin(time * 2.2 + i * 0.75) * (6 + ratio * 14);
+          const width = (sunR * 1.45 * (1 - ratio * 0.45)) + Math.sin(time * 3.1 + i) * 14;
+          const alpha = (1 - ratio * 0.72) * (0.25 + 0.55 * p);
+
+          ctx.fillStyle = `rgba(255, 234, 172, ${alpha})`;
+          ctx.beginPath();
+          if (typeof ctx.roundRect === 'function') {
+            ctx.roundRect(sunX - width * 0.5 + wave, y, width, 1.6 + ratio * 2.2, 2);
+          } else {
+            ctx.rect(sunX - width * 0.5 + wave, y, width, 1.6 + ratio * 2.2);
+          }
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // 부유하는 황금빛 입자
+        ctx.save();
+        for (let i = 0; i < goldenMotes.length; i++) {
+          const m = goldenMotes[i];
+          const my = ((m.y - time * m.vy) % 1 + 1) % 1;
+          const mx = m.x * W + Math.sin(time * 1.1 + m.phase) * 12;
+          const a = (0.25 + 0.55 * Math.sin(time * 2.0 + m.phase)) * p;
+          ctx.fillStyle = `rgba(255, 240, 190, ${Math.max(0, a)})`;
+          ctx.beginPath();
+          ctx.arc(mx, my * H, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function updateAndDrawSparkles() {
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const sp = sparkles[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vx *= 0.96;
+          sp.vy *= 0.96;
+          sp.life -= sp.decay;
+          if (sp.life <= 0) {
+            sparkles.splice(i, 1);
+            continue;
+          }
+          ctx.fillStyle = `rgba(255, 242, 196, ${sp.life})`;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.size * sp.life, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      /* =======================================================================
+       * 9. 메인 60fps 애니메이션 루프
+       * ======================================================================= */
+      let lastFrameTime = performance.now();
+
+      function animate(now) {
+        try {
+          const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
+          lastFrameTime = now;
+          const time = now / 1000;
+          const elapsed = (now - stateStartTime) / 1000;
+
+          if (W <= 0 || H <= 0) {
+            resizeCanvas();
+          }
+
+          if (state === 'SCENE1') {
+            drawStarfield(now, time, 0, 1);
+            drawHeroStar(time, 1, 1);
+          } else if (state === 'WARP') {
+            const dur = 1.1;
+            const p = Math.min(1, elapsed / dur);
+            const warpFactor = Math.sin(p * Math.PI);
+            drawStarfield(now, time, warpFactor * 1.4, 1);
+
+            if (p < 0.45) {
+              const starScale = 1 + (p / 0.45) * 2.5;
+              const starAlpha = 1 - p / 0.45;
+              drawHeroStar(time, starScale, starAlpha);
+            } else {
+              const earthP = easeOutCubic((p - 0.45) / 0.55);
+              drawEarth3D(time, 0.12 + earthP * 0.88, earthP, 0);
+            }
+
+            if (p >= 1) {
+              transitionTo('SCENE2');
+            }
+          } else if (state === 'SCENE2') {
+            drawStarfield(now, time, 0, 1);
+            if (!isDragging) {
+              globeLon += dt * 0.14;
+            }
+            drawEarth3D(time, 1, 1, 0);
+          } else if (state === 'SPINNING') {
+            drawStarfield(now, time, 0, 1);
+            const p = Math.min(1, elapsed / SPIN_DURATION);
+            const eased = easeOutCubic(p);
+
+            prevGlobeLon = globeLon;
+            globeLon = spinStartLon + (spinTargetLon - spinStartLon) * eased;
+            const angularSpeed = Math.abs(globeLon - prevGlobeLon) / dt;
+            SoundEngine.updateSpinSound(angularSpeed);
+
+            drawEarth3D(time, 1, 1, 0);
+
+            if (p >= 1) {
+              globeLon = KOREA_LON_RAD;
+              transitionTo('SCENE3');
+            }
+          } else if (state === 'SCENE3') {
+            drawStarfield(now, time, 0, 1);
+            globeLon = KOREA_LON_RAD;
+            const pulse = (elapsed * 0.65) % 1;
+            drawEarth3D(time, 1, 1, pulse);
+          } else if (state === 'ZOOM_TO_MAP') {
+            const dur = 0.78;
+            const p = Math.min(1, elapsed / dur);
+            drawStarfield(now, time, 0, 1);
+
+            if (p < 0.65) {
+              const ep = p / 0.65;
+              drawEarth3D(time, 1 + ep * 1.9, 1 - ep, 0);
+            }
+            if (p > 0.25) {
+              const mp = easeOutCubic((p - 0.25) / 0.75);
+              drawKoreaHighlight(time, mp, 0.55 + mp * 0.45);
+            }
+
+            if (p >= 1) {
+              transitionTo('SCENE4');
+            }
+          } else if (state === 'SCENE4') {
+            drawStarfield(now, time, 0, 1);
+            drawKoreaHighlight(time, 1, 1);
+          } else if (state === 'CLOUD_DIVE') {
+            const dur = 1.05;
+            const p = Math.min(1, elapsed / dur);
+            const eased = easeOutCubic(p);
+
+            drawStarfield(now, time, eased * 0.5, 1 - eased * 0.6);
+            if (p < 0.65) {
+              const mp = p / 0.65;
+              drawKoreaHighlight(time, 1 - mp, 1 + mp * 2.2);
+            }
+            drawCloudDive(p);
+
+            if (p >= 1) {
+              transitionTo('SCENE5');
+            }
+          } else if (state === 'SCENE5') {
+            const riseProgress = Math.min(1, elapsed / 3.2);
+            drawSunrise(time, riseProgress);
+          }
+
+          updateAndDrawSparkles();
+        } catch (err) {}
+
+        requestAnimationFrame(animate);
+      }
+
+      /* =======================================================================
+       * 10. URL 파라미터(?from=이름) 서명 & 릴레이 공유 모달 로직
+       * ======================================================================= */
+      function getSenderFromUrl() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const raw = (params.get('from') || '').trim();
+          return raw ? raw.slice(0, 16) : '조성일';
+        } catch (e) {
+          return '조성일';
+        }
+      }
+
+      const currentSender = getSenderFromUrl();
+      signatureText.textContent = `${currentSender} 드림`;
+      signaturePreview.textContent = `${currentSender} 드림`;
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toastMsg.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastMsg.classList.remove('show');
+        }, 2600);
+      }
+
+      function buildShareUrl(name) {
+        const cleanName = (name || '').trim().slice(0, 16) || currentSender;
+        const base = window.location.origin + window.location.pathname;
+        return `${base}?from=${encodeURIComponent(cleanName)}`;
+      }
+
+      function openShareModal() {
+        senderNameInput.value = '';
+        signaturePreview.textContent = `${currentSender} 드림`;
+        shareModal.classList.add('open');
+        requestAnimationFrame(() => {
+          shareModal.classList.add('visible');
+        });
+      }
+
+      function closeShareModal() {
+        shareModal.classList.remove('visible');
+        setTimeout(() => {
+          shareModal.classList.remove('open');
+        }, 260);
+      }
+
+      function copyToClipboard(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      openShareModalBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openShareModal();
+      });
+
+      closeShareModalBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeShareModal();
+      });
+
+      shareModal.addEventListener('click', (e) => {
+        if (e.target === shareModal) closeShareModal();
+      });
+
+      senderNameInput.addEventListener('input', () => {
+        const val = senderNameInput.value.trim() || currentSender;
+        signaturePreview.textContent = `${val} 드림`;
+      });
+
+      nativeShareBtn.addEventListener('click', async () => {
+        const name = senderNameInput.value.trim() || currentSender;
+        const shareUrl = buildShareUrl(name);
+        const shareText = `${name}님이 2027년 새해 축복 카드를 보냈습니다. 별을 탭해 열어보세요.`;
+
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: '2027 새해 축복 카드가 도착했습니다',
+              text: shareText,
+              url: shareUrl
+            });
+            closeShareModal();
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        if (copyToClipboard(shareUrl)) {
+          showToast('링크가 복사되었습니다. 카톡에 붙여넣어 보내보세요.');
+          closeShareModal();
+        }
+      });
+
+      copyLinkBtn.addEventListener('click', () => {
+        const name = senderNameInput.value.trim() || currentSender;
+        const shareUrl = buildShareUrl(name);
+        if (copyToClipboard(shareUrl)) {
+          showToast('링크가 복사되었습니다. 카톡에 붙여넣어 보내보세요.');
+          closeShareModal();
+        }
+      });
+
+      window.onload = function () {
+        resizeCanvas();
+        requestAnimationFrame(animate);
+      };
+    })();
+  </script>
+</body>
+</html>
