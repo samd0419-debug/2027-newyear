@@ -2177,5 +2177,25 @@ const inlineNameInput = document.getElementById('inlineNameInput');
       };
     })();
   </script>
+
+<script>
+(function () {
+  const CARD_NAME = document.title || "2027 새해 카드";
+  try {
+    let uid = localStorage.getItem("ny2027_uid");
+    if (!uid) {
+      uid = "u_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      localStorage.setItem("ny2027_uid", uid);
+    }
+    const p = new URLSearchParams(location.search);
+    const sender = (p.get("from") || p.get("sender") || p.get("name") || p.get("by") || "").trim();
+    const qs = new URLSearchParams({ card: CARD_NAME, sender, uid }).toString();
+    fetch("https://davar-bible-proxy.samd0419.workers.dev/ny-hit?" + qs, {
+      method: "GET",
+      keepalive: true
+    }).catch(() => {});
+  } catch {}
+})();
+</script>
 </body>
 </html>
