@@ -55,7 +55,7 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     /* 상단 헤더 */
@@ -151,6 +151,42 @@
     }
     .btn svg { width: 14px; height: 14px; }
 
+    /* 카드별 필터 바 */
+    .card-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .cf-label {
+      font-size: 0.78rem;
+      color: var(--sub);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+    .cf-btn {
+      background: #0c121c;
+      border: 1px solid var(--border);
+      color: var(--sub);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .cf-btn:hover { color: var(--text); border-color: #364f73; }
+    .cf-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
     /* KPI 카드 4개 */
     .kpi-grid {
       display: grid;
@@ -188,7 +224,7 @@
       color: var(--sub);
     }
 
-    /* 차트 2단 */
+    /* 차트 2단 / 3단 */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -287,6 +323,15 @@
       flex-direction: column;
       gap: 5px;
     }
+    .rank-row.clickable {
+      cursor: pointer;
+      padding: 6px 8px;
+      margin: -6px -8px;
+      border-radius: 9px;
+      transition: background .15s;
+    }
+    .rank-row.clickable:hover { background: rgba(255, 255, 255, 0.04); }
+    .rank-row.selected { background: rgba(56, 189, 248, 0.1); }
     .rank-top {
       display: flex;
       align-items: center;
@@ -405,7 +450,7 @@
       <div class="title-group">
         <span class="live-dot" aria-hidden="true"></span>
         <div>
-          <h1>2027 새해 카드 실시간 현황</h1>
+          <h1 id="pageHeading">2027 새해 카드 실시간 현황</h1>
           <div class="updated-at" id="updatedAt">불러오는 중...</div>
         </div>
       </div>
@@ -427,6 +472,12 @@
         </button>
       </div>
     </header>
+
+    <!-- 카드별 필터 바 -->
+    <nav class="card-filter-bar" id="cardFilterBar" aria-label="카드 종류 선택">
+      <span class="cf-label">카드 선택</span>
+      <button class="cf-btn active" data-card="">전체 카드</button>
+    </nav>
 
     <!-- 핵심 지표 4종 -->
     <section class="kpi-grid">
@@ -500,7 +551,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
             <span>카드 종류별 현황</span>
           </div>
-          <span class="card-note">조회수 · 방문자</span>
+          <span class="card-note">클릭하면 필터</span>
         </div>
         <div class="rank-list" id="cardsList"></div>
         <div class="dev-row" id="devicesRow"></div>
@@ -559,7 +610,19 @@
 
   <script>
     const API_BASE = "https://davar-bible-proxy.samd0419.workers.dev/ny-stats";
+    const KNOWN_CARDS = [
+      "2026 → 2027 우주에서 온 새해 인사",
+      "2027 새해 축복 카드가 도착했습니다",
+      "수원제일교회 2027 새해 축복 카드"
+    ];
+    const SHORT_LABELS = {
+      "2026 → 2027 우주에서 온 새해 인사": "일반 카드",
+      "2027 새해 축복 카드가 도착했습니다": "일반 기독교",
+      "수원제일교회 2027 새해 축복 카드": "수원제일교회"
+    };
+
     let currentDays = 7;
+    let currentCard = "";
     let autoRefresh = true;
     let timerId = null;
 
@@ -568,6 +631,7 @@
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[m]));
     const fmtNum = (n) => Number(n || 0).toLocaleString("ko-KR");
+    const shortCardName = (name) => SHORT_LABELS[name] || name;
 
     function formatKstTime(ts) {
       const d = new Date(Number(ts) + 9 * 3600000);
@@ -577,6 +641,18 @@
       const mi = String(d.getUTCMinutes()).padStart(2, "0");
       const ss = String(d.getUTCSeconds()).padStart(2, "0");
       return `${mm}-${dd} ${hh}:${mi}:${ss}`;
+    }
+
+    function renderCardFilter(allCards) {
+      const list = Array.from(new Set([...KNOWN_CARDS, ...(allCards || [])])).filter(Boolean);
+      const bar = $("cardFilterBar");
+      bar.innerHTML = `<span class="cf-label">카드 선택</span>` +
+        `<button class="cf-btn ${currentCard === "" ? "active" : ""}" data-card="">전체 카드</button>` +
+        list.map((c) => `
+          <button class="cf-btn ${currentCard === c ? "active" : ""}" data-card="${esc(c)}" title="${esc(c)}">
+            ${esc(shortCardName(c))}
+          </button>
+        `).join("");
     }
 
     function renderBarChart(containerId, items, opts = {}) {
@@ -599,7 +675,7 @@
       }).join("");
     }
 
-    function renderRankList(containerId, items, totalViews, goldBar = false) {
+    function renderRankList(containerId, items, totalViews, opts = {}) {
       const el = $(containerId);
       if (!items.length) {
         el.innerHTML = `<div class="empty">아직 집계된 기록이 없습니다.</div>`;
@@ -609,14 +685,17 @@
       el.innerHTML = items.map((item) => {
         const pct = totalViews > 0 ? Math.round((item.views / totalViews) * 100) : 0;
         const barW = Math.max(4, Math.round((item.views / maxVal) * 100));
+        const isSelected = opts.cardClickable && currentCard === item.raw;
+        const rowCls = opts.cardClickable ? `rank-row clickable${isSelected ? " selected" : ""}` : "rank-row";
+        const dataAttr = opts.cardClickable ? `data-pick-card="${esc(item.raw)}"` : "";
         return `
-          <div class="rank-row">
+          <div class="${rowCls}" ${dataAttr}>
             <div class="rank-top">
-              <span class="rank-name" title="${esc(item.label)}">${esc(item.label)}</span>
+              <span class="rank-name" title="${esc(item.raw || item.label)}">${esc(item.label)}</span>
               <span class="rank-meta"><strong>${fmtNum(item.views)}</strong>회 · ${fmtNum(item.users)}명 (${pct}%)</span>
             </div>
             <div class="rank-track">
-              <div class="rank-bar ${goldBar ? "gold" : ""}" style="width:${barW}%"></div>
+              <div class="rank-bar ${opts.gold ? "gold" : ""}" style="width:${barW}%"></div>
             </div>
           </div>
         `;
@@ -625,15 +704,22 @@
 
     async function loadStats() {
       try {
-        const res = await fetch(`${API_BASE}?days=${currentDays}`, { cache: "no-store" });
+        const qs = new URLSearchParams({ days: String(currentDays) });
+        if (currentCard) qs.set("card", currentCard);
+        const res = await fetch(`${API_BASE}?${qs.toString()}`, { cache: "no-store" });
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || "조회 실패");
+
+        renderCardFilter(data.allCards);
 
         const s = data.summary || {};
         const all = data.allTotal || {};
         const td = data.todayStat || {};
         const lv = data.live30m || {};
 
+        $("pageHeading").textContent = currentCard
+          ? `2027 새해 카드 현황 · ${shortCardName(currentCard)}`
+          : "2027 새해 카드 실시간 현황";
         $("updatedAt").textContent = `마지막 갱신: ${formatKstTime(data.updatedAt)} (실시간 연동)`;
         $("kViews").textContent = `${fmtNum(s.views)}회`;
         $("kAllViews").textContent = `전체 누적 ${fmtNum(all.views)}회 · ${fmtNum(all.users)}명`;
@@ -670,9 +756,10 @@
         renderBarChart("hourlyChart", hourlyItems, { teal: true });
 
         // 3) 카드별 / 지역별 / 공유자별
+        const cardsTotal = (data.cards || []).reduce((acc, c) => acc + Number(c.views || 0), 0);
         renderRankList("cardsList", (data.cards || []).map((c) => ({
-          label: c.card, views: Number(c.views), users: Number(c.users)
-        })), Number(s.views || 0));
+          raw: c.card, label: shortCardName(c.card), views: Number(c.views), users: Number(c.users)
+        })), cardsTotal, { cardClickable: true });
 
         renderRankList("citiesList", (data.cities || []).map((c) => ({
           label: c.city, views: Number(c.views), users: Number(c.users)
@@ -680,7 +767,7 @@
 
         renderRankList("sendersList", (data.senders || []).map((x) => ({
           label: x.sender, views: Number(x.views), users: Number(x.users)
-        })), Number(s.shared || 0), true);
+        })), Number(s.shared || 0), { gold: true });
 
         // 기기 비율
         const devTotal = (data.devices || []).reduce((acc, d) => acc + Number(d.views || 0), 0);
@@ -697,7 +784,7 @@
           $("recentBody").innerHTML = recent.map((r) => `
             <tr>
               <td>${formatKstTime(r.ts)}</td>
-              <td><span class="badge">${esc(r.card)}</span></td>
+              <td><span class="badge">${esc(shortCardName(r.card))}</span></td>
               <td>${esc(r.city)}</td>
               <td>${r.sender ? `<span class="badge sender">${esc(r.sender)}</span>` : `<span style="color:var(--sub)">직접 접속</span>`}</td>
               <td>${esc(r.device)}</td>
@@ -722,6 +809,21 @@
       loadStats();
     });
 
+    $("cardFilterBar").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-card]");
+      if (!btn) return;
+      currentCard = btn.dataset.card || "";
+      loadStats();
+    });
+
+    $("cardsList").addEventListener("click", (e) => {
+      const row = e.target.closest("[data-pick-card]");
+      if (!row) return;
+      const picked = row.dataset.pickCard || "";
+      currentCard = (currentCard === picked) ? "" : picked;
+      loadStats();
+    });
+
     $("btnRefresh").addEventListener("click", loadStats);
     $("btnAuto").addEventListener("click", () => {
       autoRefresh = !autoRefresh;
@@ -730,6 +832,7 @@
       resetTimer();
     });
 
+    renderCardFilter([]);
     loadStats();
     resetTimer();
   </script>
