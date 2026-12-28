@@ -1993,7 +1993,7 @@
       function getSenderFromUrl() {
         try {
           const params = new URLSearchParams(window.location.search);
-          const raw = (params.get('from') || '').trim();
+          const raw = (params.get('from') || '').trim().replace(/\s*(드림|올림)+$/g, '').trim();
           return raw ? raw.slice(0, 16) : '조성일';
         } catch (e) {
           return '조성일';
@@ -2017,7 +2017,7 @@
       }
 
       function buildShareUrl(name) {
-        const cleanName = (name || '').trim().slice(0, 16) || currentSender;
+        const cleanName = (name || '').trim().replace(/\s*(드림|올림)+$/g, '').trim().slice(0, 16) || currentSender;
         const base = window.location.origin + window.location.pathname;
         return `${base}?from=${encodeURIComponent(cleanName)}`;
       }
