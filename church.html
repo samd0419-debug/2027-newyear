@@ -2387,7 +2387,8 @@
       function buildShareUrl(name) {
         const cleanName = (name || '').trim().replace(/\s*(드림|올림)+$/g, '').trim().slice(0, 16) || currentSender;
         const base = window.location.origin + window.location.pathname;
-        return `${base}?from=${encodeURIComponent(cleanName)}`;
+        const viaQs = (currentSender && cleanName !== currentSender) ? `&via=${encodeURIComponent(currentSender)}` : '';
+        return `${base}?from=${encodeURIComponent(cleanName)}${viaQs}`;
       }
 
       function openShareModal() {
