@@ -2555,8 +2555,9 @@ const inlineNameInput = document.getElementById('inlineNameInput');
       localStorage.setItem("ny2027_uid", uid);
     }
     const p = new URLSearchParams(location.search);
-    const sender = (p.get("from") || p.get("sender") || p.get("name") || p.get("by") || "").trim();
-    const qs = new URLSearchParams({ card: CARD_NAME, sender, uid }).toString();
+    const sender = (p.get("from") || p.get("sender") || p.get("name") || p.get("by") || "").trim().replace(/\s*(드림|올림)+$/g, "").trim();
+    const via = (p.get("via") || "").trim().replace(/\s*(드림|올림)+$/g, "").trim();
+    const qs = new URLSearchParams({ card: CARD_NAME, sender, via, uid }).toString();
     fetch("https://davar-bible-proxy.samd0419.workers.dev/ny-hit?" + qs, {
       method: "GET",
       keepalive: true
