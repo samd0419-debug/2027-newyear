@@ -2514,35 +2514,74 @@
       /* =======================================================================
        * 11. URL 파라미터(?from=이름) 서명 & 릴레이 공유 모달 로직
        * ======================================================================= */
+      const WORKER_BASE = 'https://davar-bible-proxy.samd0419.workers.dev';
+      const urlParams = new URLSearchParams(window.location.search);
+      const currentCode = (urlParams.get('c') || '').trim();
+
       function getSenderFromUrl() {
         try {
-          const params = new URLSearchParams(window.location.search);
-          const raw = (params.get('from') || '').trim().replace(/\s*(드림|올림)+$/g, '').trim();
+          if (currentCode === 's1') return '조성일';
+          const raw = (urlParams.get('from') || '').trim().replace(/\s*(드림|올림)+$/g, '').trim();
           return raw ? raw.slice(0, 16) : '조성일';
         } catch (e) {
           return '조성일';
         }
       }
 
-      const currentSender = getSenderFromUrl();
+      let currentSender = getSenderFromUrl();
       signatureText.textContent = `${currentSender} 드림`;
       signaturePreview.textContent = `${currentSender} 드림`;
+
+      // ?c=코드로 들어왔을 때 서버에서 보내는 사람 이름 불러오기
+      if (currentCode && currentCode !== 's1') {
+        fetch(`${WORKER_BASE}/ny-code?c=${encodeURIComponent(currentCode)}`)
+          .then((r) => r.json())
+          .then((d) => {
+            if (d && d.ok && d.name) {
+              currentSender = d.name;
+              signatureText.textContent = `${currentSender} 드림`;
+              signaturePreview.textContent = `${currentSender} 드림`;
+            }
+          })
+          .catch(() => {});
+      }
 
       let toastTimer = null;
       function showToast(msg) {
         toastMsg.textContent = msg;
         toastMsg.classList.add('show');
+        toastMsg.classList.remove('opacity-0');
+        toastMsg.classList.add('opacity-100');
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
           toastMsg.classList.remove('show');
+          toastMsg.classList.remove('opacity-100');
+          toastMsg.classList.add('opacity-0');
         }, 2600);
       }
 
-      function buildShareUrl(name) {
+      function makeShortCode() {
+        const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+        let out = '';
+        for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+        return out;
+      }
+
+      async function buildShareUrl(name) {
         const cleanName = (name || '').trim().replace(/\s*(드림|올림)+$/g, '').trim().slice(0, 16) || currentSender;
         const base = window.location.origin + window.location.pathname;
-        const viaQs = (currentSender && cleanName !== currentSender) ? `&via=${encodeURIComponent(currentSender)}` : '';
-        return `${base}?from=${encodeURIComponent(cleanName)}${viaQs}`;
+        const newCode = makeShortCode();
+        const parentCode = currentCode || (currentSender === '조성일' ? 's1' : 'direct');
+
+        try {
+          await fetch(`${WORKER_BASE}/ny-share`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code: newCode, name: cleanName, parent: parentCode })
+          });
+        } catch (_) {}
+
+        return `${base}?c=${encodeURIComponent(newCode)}`;
       }
 
       function openShareModal() {
@@ -2601,7 +2640,7 @@
 
       nativeShareBtn.addEventListener('click', async () => {
         const name = senderNameInput.value.trim() || currentSender;
-        const shareUrl = buildShareUrl(name);
+        const shareUrl = await buildShareUrl(name);
         const shareText = `${name}님이 수원제일교회 2027 새해 축복 카드를 보냈습니다. 별을 탭해 열어보세요.`;
 
         if (navigator.share) {
@@ -2623,9 +2662,9 @@
         }
       });
 
-      copyLinkBtn.addEventListener('click', () => {
+      copyLinkBtn.addEventListener('click', async () => {
         const name = senderNameInput.value.trim() || currentSender;
-        const shareUrl = buildShareUrl(name);
+        const shareUrl = await buildShareUrl(name);
         if (copyToClipboard(shareUrl)) {
           showToast('링크가 복사되었습니다. 카톡에 붙여넣어 보내보세요.');
           closeShareModal();
@@ -2661,7 +2700,7 @@ const inlineNameInput = document.getElementById('inlineNameInput');
             inlineNameInput.focus();
             return;
           }
-          const shareUrl = buildShareUrl(name);
+          const shareUrl = await buildShareUrl(name);
           const shareText = `${name}님이 수원제일교회 2027 새해 축복 카드를 보냈습니다. 별을 탭해 열어보세요.`;
 
           if (navigator.share) {
@@ -2683,10 +2722,10 @@ const inlineNameInput = document.getElementById('inlineNameInput');
       }
 
       if (inlineCopyBtn && inlineNameInput) {
-        inlineCopyBtn.addEventListener('click', (e) => {
+        inlineCopyBtn.addEventListener('click', async (e) => {
           e.stopPropagation();
           const name = inlineNameInput.value.trim() || currentSender;
-          const shareUrl = buildShareUrl(name);
+          const shareUrl = await buildShareUrl(name);
           if (copyToClipboard(shareUrl)) {
             showToast(`${name}님 이름으로 링크가 복사되었습니다.`);
           }
@@ -2709,9 +2748,10 @@ const inlineNameInput = document.getElementById('inlineNameInput');
       localStorage.setItem("ny2027_uid", uid);
     }
     const p = new URLSearchParams(location.search);
+    const c = (p.get("c") || "").trim();
     const sender = (p.get("from") || p.get("sender") || p.get("name") || p.get("by") || "").trim().replace(/\s*(드림|올림)+$/g, "").trim();
     const via = (p.get("via") || "").trim().replace(/\s*(드림|올림)+$/g, "").trim();
-    const qs = new URLSearchParams({ card: CARD_NAME, sender, via, uid }).toString();
+    const qs = new URLSearchParams({ card: CARD_NAME, c, sender, via, uid }).toString();
     fetch("https://davar-bible-proxy.samd0419.workers.dev/ny-hit?" + qs, {
       method: "GET",
       keepalive: true

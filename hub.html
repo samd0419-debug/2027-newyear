@@ -471,7 +471,7 @@
 
       document.querySelectorAll("[data-copy]").forEach((btn) => {
         btn.addEventListener("click", async () => {
-          const url = `${btn.getAttribute("data-copy")}?from=${encodeURIComponent("조성일")}`;
+          const url = `${btn.getAttribute("data-copy")}?c=s1`;
           const label = btn.getAttribute("data-label") || "카드";
           const ok = await copyText(url);
           showToast(ok ? `${label} 링크가 복사되었습니다.` : "복사에 실패했습니다.");
