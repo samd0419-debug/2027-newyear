@@ -975,12 +975,22 @@
       }).join("");
     }
 
-    /* ================= [다단계 계보 트리/피라미드 빌더] ================= */
-    function buildSpreadForest(paths) {
+    /* ================= [다단계 계보 트리/피라미드 빌더 (via 도입 전 포함)] ================= */
+    function buildSpreadForest(paths, senders) {
       const childrenMap = new Map();
       const hasParent = new Set();
+      const senderStatMap = new Map();
 
-      for (const row of paths) {
+      for (const s of (senders || [])) {
+        const name = String(s.sender || "").trim();
+        if (!name) continue;
+        senderStatMap.set(name, {
+          views: Number(s.views || 0),
+          users: Number(s.users || 0)
+        });
+      }
+
+      for (const row of (paths || [])) {
         const parent = String(row.via || "").trim();
         const child = String(row.sender || "").trim();
         if (!parent || !child || parent === child) continue;
@@ -988,9 +998,27 @@
         childrenMap.get(parent).push({
           name: child,
           views: Number(row.views || 0),
-          users: Number(row.users || 0)
+          users: Number(row.users || 0),
+          legacy: false
         });
         hasParent.add(child);
+      }
+
+      // via 도입 전(초기 공유) 데이터 중 계보에 아직 없는 공유자 모으기
+      const LEGACY_ROOT = "초기 공유 (via 도입 전)";
+      const legacyKids = [];
+      for (const [name, st] of senderStatMap.entries()) {
+        if (!hasParent.has(name) && !childrenMap.has(name)) {
+          legacyKids.push({
+            name,
+            views: st.views,
+            users: st.users,
+            legacy: true
+          });
+        }
+      }
+      if (legacyKids.length > 0) {
+        childrenMap.set(LEGACY_ROOT, legacyKids);
       }
 
       for (const arr of childrenMap.values()) {
@@ -1000,7 +1028,7 @@
       const roots = Array.from(childrenMap.keys()).filter((name) => !hasParent.has(name));
       const placed = new Set();
 
-      function buildNode(name, views, users, depth, ancestors) {
+      function buildNode(name, views, users, depth, ancestors, legacy = false) {
         placed.add(name);
         const nextAnc = new Set(ancestors);
         nextAnc.add(name);
@@ -1008,21 +1036,29 @@
         const rawKids = childrenMap.get(name) || [];
         const children = [];
         for (const k of rawKids) {
-          if (nextAnc.has(k.name)) continue; // 순환 참조 방지
-          children.push(buildNode(k.name, k.views, k.users, depth + 1, nextAnc));
+          if (nextAnc.has(k.name)) continue;
+          children.push(buildNode(k.name, k.views, k.users, depth + 1, nextAnc, k.legacy));
         }
+
+        // 루트 본인의 직접 유입 수치 (초기 공유 그룹 제외)
+        const ownStat = (depth === 0 && name !== LEGACY_ROOT) ? senderStatMap.get(name) : null;
+        const selfViews = depth === 0 ? (ownStat ? ownStat.views : 0) : views;
+        const selfUsers = depth === 0 ? (ownStat ? ownStat.users : 0) : users;
 
         const subViews = children.reduce((sum, c) => sum + c.totalViews, 0);
         const subUsers = children.reduce((sum, c) => sum + c.totalUsers, 0);
+
         return {
           name,
           depth,
-          views,
-          users,
+          legacy,
+          isLegacyRoot: name === LEGACY_ROOT,
+          views: selfViews,
+          users: selfUsers,
           subViews,
           subUsers,
-          totalViews: views + subViews,
-          totalUsers: users + subUsers,
+          totalViews: selfViews + subViews,
+          totalUsers: selfUsers + subUsers,
           children
         };
       }
@@ -1031,27 +1067,35 @@
       for (const r of roots) {
         forest.push(buildNode(r, 0, 0, 0, new Set()));
       }
-      // 혹시 순환 구조로 루트가 잡히지 않은 잔여 노드가 있으면 추가
       for (const k of childrenMap.keys()) {
         if (!placed.has(k)) {
           forest.push(buildNode(k, 0, 0, 0, new Set()));
         }
       }
 
-      forest.sort((a, b) => b.totalViews - a.totalViews);
+      // 일반 계보를 먼저, 초기 공유 그룹은 맨 아래로 정렬
+      forest.sort((a, b) => {
+        if (a.isLegacyRoot !== b.isLegacyRoot) return a.isLegacyRoot ? 1 : -1;
+        return b.totalViews - a.totalViews;
+      });
       return forest;
     }
 
     function renderVerticalNode(node) {
       const isRoot = node.depth === 0;
       const hasKids = node.children.length > 0;
-      const depthLabel = isRoot ? "출발" : `${node.depth}차`;
+      const depthLabel = node.isLegacyRoot ? "초기" : (node.legacy ? "초기" : (isRoot ? "출발" : `${node.depth}차`));
       const depthCls = isRoot ? "root" : (node.depth === 2 ? "d2" : (node.depth >= 3 ? "d3" : ""));
 
-      const statHtml = isRoot
-        ? `<span>총 확산 <strong>${fmtNum(node.totalViews)}</strong>회 · ${fmtNum(node.totalUsers)}명</span>`
-        : `<span><strong>${fmtNum(node.views)}</strong>회 · ${fmtNum(node.users)}명</span>` +
+      let statHtml = "";
+      if (isRoot) {
+        statHtml = node.views > 0
+          ? `<span>본인 <strong>${fmtNum(node.views)}</strong>회 · 총 <strong>${fmtNum(node.totalViews)}</strong>회 (${fmtNum(node.totalUsers)}명)</span>`
+          : `<span>총 확산 <strong>${fmtNum(node.totalViews)}</strong>회 · ${fmtNum(node.totalUsers)}명</span>`;
+      } else {
+        statHtml = `<span><strong>${fmtNum(node.views)}</strong>회 · ${fmtNum(node.users)}명</span>` +
           (node.subViews > 0 ? `<span class="sub-pill">+하위 ${fmtNum(node.subViews)}회</span>` : "");
+      }
 
       return `
         <div class="t-node">
@@ -1089,15 +1133,14 @@
       lastSenders = Array.isArray(senders) ? senders : [];
       const el = $("pathTree");
 
-      if (!lastPaths.length) {
+      if (!lastPaths.length && !lastSenders.length) {
         $("pathSummaryNote").textContent = "경로 대기 중";
-        el.innerHTML = `<div class="empty">아직 전달 계보(via)가 기록된 재공유가 없습니다.</div>`;
+        el.innerHTML = `<div class="empty">아직 집계된 공유 기록이 없습니다.</div>`;
         return;
       }
 
-      const forest = buildSpreadForest(lastPaths);
-      const totalEdges = lastPaths.length;
-      $("pathSummaryNote").textContent = `${forest.length}개 계보 · ${totalEdges}개 연결`;
+      const forest = buildSpreadForest(lastPaths, lastSenders);
+      $("pathSummaryNote").textContent = `${forest.length}개 계보 · 초기 공유 포함`;
 
       if (pathViewMode === "pyramid") {
         el.innerHTML = `
