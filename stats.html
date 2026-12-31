@@ -244,6 +244,7 @@
     }
     .card-head {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
@@ -361,48 +362,262 @@
     .rank-bar.gold {
       background: linear-gradient(90deg, #f59e0b, var(--gold));
     }
-    .rank-bar.live {
-      background: linear-gradient(90deg, var(--accent-2), var(--live));
+
+    /* ================= [확산 경로: 세로 계보 트리 & 피라미드 조직도] ================= */
+    .path-head-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .tree-groups {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    /* 1) 세로 계보 트리 */
+    .cascade-list {
+      display: flex;
+      flex-direction: column;
       gap: 12px;
     }
-    .tree-box {
+    .cascade-root-card {
       background: #0c121c;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
     }
-    .tree-root {
+    .t-node {
+      position: relative;
+    }
+    .t-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
+      transition: background .15s, border-color .15s;
+    }
+    .t-row.is-root {
+      background: rgba(245, 185, 113, 0.08);
+      border-color: rgba(245, 185, 113, 0.25);
+    }
+    .t-row.has-kids {
+      cursor: pointer;
+    }
+    .t-row.has-kids:hover {
+      background: rgba(56, 189, 248, 0.07);
+      border-color: rgba(56, 189, 248, 0.22);
+    }
+    .t-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .t-toggle {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--sub);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      flex-shrink: 0;
+      transition: transform .15s;
+    }
+    .t-node.collapsed > .t-row .t-toggle {
+      transform: rotate(-90deg);
+    }
+    .t-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--live);
+      flex-shrink: 0;
+      margin: 0 5px;
+    }
+    .t-name {
       font-size: 0.86rem;
       font-weight: 700;
-      color: var(--gold);
-      padding-bottom: 6px;
-      border-bottom: 1px dashed var(--border);
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .tree-branch {
+    .t-row.is-root .t-name {
+      color: var(--gold);
+    }
+    .depth-pill {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .depth-pill.root {
+      background: rgba(245, 185, 113, 0.18);
+      color: var(--gold);
+    }
+    .depth-pill.d2 {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--live);
+    }
+    .depth-pill.d3 {
+      background: rgba(167, 139, 250, 0.16);
+      color: #c4b5fd;
+    }
+    .t-right {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.81rem;
-      padding-left: 10px;
-      border-left: 2px solid rgba(52, 211, 153, 0.45);
+      gap: 6px;
+      flex-shrink: 0;
+      font-size: 0.77rem;
+      color: var(--sub);
     }
-    .tree-arrow {
+    .t-right strong { color: var(--text); }
+    .sub-pill {
+      font-size: 0.69rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
       color: var(--live);
-      font-weight: 700;
-      margin: 0 4px;
+      font-weight: 600;
     }
+
+    .t-children {
+      margin-left: 18px;
+      padding-left: 14px;
+      margin-top: 6px;
+      border-left: 1.5px solid #283a56;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .t-node.collapsed > .t-children {
+      display: none;
+    }
+    .t-children > .t-node::before {
+      content: "";
+      position: absolute;
+      left: -14px;
+      top: 17px;
+      width: 12px;
+      height: 1.5px;
+      background: #283a56;
+    }
+
+    /* 2) 피라미드 (가로 조직도) */
+    .org-scroll {
+      overflow-x: auto;
+      padding: 12px 4px 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .org-forest {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      gap: 24px;
+      width: max-content;
+      min-width: 100%;
+      justify-content: center;
+    }
+    .org-tree ul {
+      padding-top: 18px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      list-style: none;
+    }
+    .org-tree > ul {
+      padding-top: 0;
+    }
+    .org-tree li {
+      text-align: center;
+      position: relative;
+      padding: 18px 7px 0 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .org-tree > ul > li {
+      padding-top: 0;
+    }
+    .org-tree li::before,
+    .org-tree li::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 50%;
+      border-top: 1.5px solid #304565;
+      width: 50%;
+      height: 18px;
+    }
+    .org-tree li::after {
+      right: auto;
+      left: 50%;
+      border-left: 1.5px solid #304565;
+    }
+    .org-tree li:only-child::after,
+    .org-tree li:only-child::before {
+      display: none;
+    }
+    .org-tree li:only-child {
+      padding-top: 0;
+    }
+    .org-tree li:first-child::before,
+    .org-tree li:last-child::after {
+      border: 0 none;
+    }
+    .org-tree li:last-child::before {
+      border-right: 1.5px solid #304565;
+      border-radius: 0 6px 0 0;
+    }
+    .org-tree li:first-child::after {
+      border-radius: 6px 0 0 0;
+    }
+    .org-tree ul ul::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      border-left: 1.5px solid #304565;
+      width: 0;
+      height: 18px;
+    }
+    .org-box {
+      background: #0c121c;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      min-width: 104px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .org-box.is-root {
+      background: rgba(245, 185, 113, 0.1);
+      border-color: rgba(245, 185, 113, 0.45);
+    }
+    .org-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .org-box.is-root .org-name {
+      color: var(--gold);
+    }
+    .org-stat {
+      font-size: 0.72rem;
+      color: var(--sub);
+      white-space: nowrap;
+    }
+    .org-stat strong { color: var(--live); }
 
     .dev-row {
       display: flex;
@@ -478,6 +693,8 @@
       body { padding: 12px 10px 30px; }
       .kpi-val { font-size: 1.45rem; }
       .bar-lbl { font-size: 0.6rem; }
+      .t-children { margin-left: 12px; padding-left: 10px; }
+      .t-children > .t-node::before { left: -10px; width: 8px; }
     }
   </style>
 </head>
@@ -613,16 +830,22 @@
       </div>
     </section>
 
-    <!-- 확산 경로 (전달 계보) -->
+    <!-- 확산 경로 (전달 계보 트리 & 피라미드) -->
     <section class="card">
       <div class="card-head">
         <div class="card-title">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><line x1="8.7" y1="10.7" x2="15.3" y2="7.3"/><line x1="8.7" y1="13.3" x2="15.3" y2="16.7"/></svg>
           <span>확산 경로 (전달 계보)</span>
         </div>
-        <span class="card-note">짧은 코드(?c=) 기반 전달 계보 집계</span>
+        <div class="path-head-right">
+          <span class="card-note" id="pathSummaryNote">실시간 다단계 계보</span>
+          <div class="seg" id="pathModeSeg" role="group" aria-label="계보 보기 방식">
+            <button data-mode="tree" class="active">계보 트리</button>
+            <button data-mode="pyramid">피라미드</button>
+          </div>
+        </div>
       </div>
-      <div class="tree-groups" id="pathTree">
+      <div id="pathTree">
         <div class="empty">경로 데이터를 불러오는 중입니다...</div>
       </div>
     </section>
@@ -670,6 +893,9 @@
 
     let currentDays = 7;
     let currentCard = "";
+    let pathViewMode = "tree"; // "tree" | "pyramid"
+    let lastPaths = [];
+    let lastSenders = [];
     let autoRefresh = true;
     let timerId = null;
 
@@ -749,57 +975,153 @@
       }).join("");
     }
 
-    function renderPathTree(paths, senders) {
-      const el = $("pathTree");
-      const list = Array.isArray(paths) ? paths : [];
-      if (!list.length) {
-        const fallback = (senders || []).slice(0, 6);
-        if (!fallback.length) {
-          el.innerHTML = `<div class="empty" style="grid-column:1/-1;">아직 via 경로가 기록된 재공유가 없습니다.</div>`;
-          return;
+    /* ================= [다단계 계보 트리/피라미드 빌더] ================= */
+    function buildSpreadForest(paths) {
+      const childrenMap = new Map();
+      const hasParent = new Set();
+
+      for (const row of paths) {
+        const parent = String(row.via || "").trim();
+        const child = String(row.sender || "").trim();
+        if (!parent || !child || parent === child) continue;
+        if (!childrenMap.has(parent)) childrenMap.set(parent, []);
+        childrenMap.get(parent).push({
+          name: child,
+          views: Number(row.views || 0),
+          users: Number(row.users || 0)
+        });
+        hasParent.add(child);
+      }
+
+      for (const arr of childrenMap.values()) {
+        arr.sort((a, b) => b.views - a.views);
+      }
+
+      const roots = Array.from(childrenMap.keys()).filter((name) => !hasParent.has(name));
+      const placed = new Set();
+
+      function buildNode(name, views, users, depth, ancestors) {
+        placed.add(name);
+        const nextAnc = new Set(ancestors);
+        nextAnc.add(name);
+
+        const rawKids = childrenMap.get(name) || [];
+        const children = [];
+        for (const k of rawKids) {
+          if (nextAnc.has(k.name)) continue; // 순환 참조 방지
+          children.push(buildNode(k.name, k.views, k.users, depth + 1, nextAnc));
         }
-        el.innerHTML = `
-          <div class="tree-box" style="grid-column:1/-1;">
-            <div class="tree-root">
-              <span>기존 공유 링크 (via 미기록)</span>
-              <span>${fallback.length}명</span>
+
+        const subViews = children.reduce((sum, c) => sum + c.totalViews, 0);
+        const subUsers = children.reduce((sum, c) => sum + c.totalUsers, 0);
+        return {
+          name,
+          depth,
+          views,
+          users,
+          subViews,
+          subUsers,
+          totalViews: views + subViews,
+          totalUsers: users + subUsers,
+          children
+        };
+      }
+
+      const forest = [];
+      for (const r of roots) {
+        forest.push(buildNode(r, 0, 0, 0, new Set()));
+      }
+      // 혹시 순환 구조로 루트가 잡히지 않은 잔여 노드가 있으면 추가
+      for (const k of childrenMap.keys()) {
+        if (!placed.has(k)) {
+          forest.push(buildNode(k, 0, 0, 0, new Set()));
+        }
+      }
+
+      forest.sort((a, b) => b.totalViews - a.totalViews);
+      return forest;
+    }
+
+    function renderVerticalNode(node) {
+      const isRoot = node.depth === 0;
+      const hasKids = node.children.length > 0;
+      const depthLabel = isRoot ? "출발" : `${node.depth}차`;
+      const depthCls = isRoot ? "root" : (node.depth === 2 ? "d2" : (node.depth >= 3 ? "d3" : ""));
+
+      const statHtml = isRoot
+        ? `<span>총 확산 <strong>${fmtNum(node.totalViews)}</strong>회 · ${fmtNum(node.totalUsers)}명</span>`
+        : `<span><strong>${fmtNum(node.views)}</strong>회 · ${fmtNum(node.users)}명</span>` +
+          (node.subViews > 0 ? `<span class="sub-pill">+하위 ${fmtNum(node.subViews)}회</span>` : "");
+
+      return `
+        <div class="t-node">
+          <div class="t-row ${isRoot ? "is-root" : ""} ${hasKids ? "has-kids" : ""}">
+            <div class="t-left">
+              ${hasKids ? `<span class="t-toggle">▾</span>` : `<span class="t-dot"></span>`}
+              <span class="depth-pill ${depthCls}">${depthLabel}</span>
+              <span class="t-name">${esc(node.name)}</span>
             </div>
-            ${fallback.map((x) => `
-              <div class="tree-branch">
-                <span>직접 공유<span class="tree-arrow">→</span>${esc(x.sender)}</span>
-                <span class="rank-meta"><strong>${fmtNum(x.views)}</strong>회 · ${fmtNum(x.users)}명</span>
-              </div>
-            `).join("")}
+            <div class="t-right">${statHtml}</div>
           </div>
-        `;
+          ${hasKids ? `<div class="t-children">${node.children.map(renderVerticalNode).join("")}</div>` : ""}
+        </div>
+      `;
+    }
+
+    function renderPyramidNode(node) {
+      const isRoot = node.depth === 0;
+      const statText = isRoot
+        ? `총 <strong>${fmtNum(node.totalViews)}</strong>회 · ${fmtNum(node.totalUsers)}명`
+        : `<strong>${fmtNum(node.views)}</strong>회 · ${fmtNum(node.users)}명`;
+      return `
+        <li>
+          <div class="org-box ${isRoot ? "is-root" : ""}">
+            <span class="org-name">${esc(node.name)}</span>
+            <span class="org-stat">${statText}</span>
+          </div>
+          ${node.children.length ? `<ul>${node.children.map(renderPyramidNode).join("")}</ul>` : ""}
+        </li>
+      `;
+    }
+
+    function renderPathTree(paths, senders) {
+      lastPaths = Array.isArray(paths) ? paths : [];
+      lastSenders = Array.isArray(senders) ? senders : [];
+      const el = $("pathTree");
+
+      if (!lastPaths.length) {
+        $("pathSummaryNote").textContent = "경로 대기 중";
+        el.innerHTML = `<div class="empty">아직 전달 계보(via)가 기록된 재공유가 없습니다.</div>`;
         return;
       }
 
-      const grouped = new Map();
-      for (const row of list) {
-        const root = String(row.via || "미상").trim() || "미상";
-        if (!grouped.has(root)) grouped.set(root, []);
-        grouped.get(root).push(row);
-      }
+      const forest = buildSpreadForest(lastPaths);
+      const totalEdges = lastPaths.length;
+      $("pathSummaryNote").textContent = `${forest.length}개 계보 · ${totalEdges}개 연결`;
 
-      el.innerHTML = Array.from(grouped.entries()).map(([root, branches]) => {
-        const sumViews = branches.reduce((acc, b) => acc + Number(b.views || 0), 0);
-        const sumUsers = branches.reduce((acc, b) => acc + Number(b.users || 0), 0);
-        return `
-          <div class="tree-box">
-            <div class="tree-root">
-              <span>${esc(root)}</span>
-              <span class="rank-meta"><strong>${fmtNum(sumViews)}</strong>회 · ${fmtNum(sumUsers)}명</span>
+      if (pathViewMode === "pyramid") {
+        el.innerHTML = `
+          <div class="org-scroll">
+            <div class="org-forest">
+              ${forest.map((root) => `
+                <div class="org-tree">
+                  <ul>${renderPyramidNode(root)}</ul>
+                </div>
+              `).join("")}
             </div>
-            ${branches.map((b) => `
-              <div class="tree-branch">
-                <span>${esc(root)}<span class="tree-arrow">→</span>${esc(b.sender)}</span>
-                <span class="rank-meta"><strong>${fmtNum(b.views)}</strong>회 · ${fmtNum(b.users)}명</span>
+          </div>
+        `;
+      } else {
+        el.innerHTML = `
+          <div class="cascade-list">
+            ${forest.map((root) => `
+              <div class="cascade-root-card">
+                ${renderVerticalNode(root)}
               </div>
             `).join("")}
           </div>
         `;
-      }).join("");
+      }
     }
 
     async function loadStats() {
@@ -905,6 +1227,21 @@
       currentDays = Number(btn.dataset.days);
       document.querySelectorAll("#periodSeg button").forEach((b) => b.classList.toggle("active", b === btn));
       loadStats();
+    });
+
+    $("pathModeSeg").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-mode]");
+      if (!btn) return;
+      pathViewMode = btn.dataset.mode;
+      document.querySelectorAll("#pathModeSeg button").forEach((b) => b.classList.toggle("active", b === btn));
+      renderPathTree(lastPaths, lastSenders);
+    });
+
+    $("pathTree").addEventListener("click", (e) => {
+      const row = e.target.closest(".t-row.has-kids");
+      if (!row) return;
+      const node = row.closest(".t-node");
+      if (node) node.classList.toggle("collapsed");
     });
 
     $("cardFilterBar").addEventListener("click", (e) => {
