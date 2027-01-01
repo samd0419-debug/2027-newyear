@@ -2577,7 +2577,7 @@
           await fetch(`${WORKER_BASE}/ny-share`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ code: newCode, name: cleanName, parent: parentCode })
+            body: JSON.stringify({ code: newCode, name: cleanName, parent: parentCode, card: document.title })
           });
         } catch (_) {}
 

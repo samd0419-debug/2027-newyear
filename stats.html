@@ -975,7 +975,7 @@
       }).join("");
     }
 
-    /* ================= [다단계 계보 트리/피라미드 빌더 (via 도입 전 포함)] ================= */
+    /* ================= [다단계 계보 트리/피라미드 빌더 (초기 공유 + 미열람 포함)] ================= */
     function buildSpreadForest(paths, senders) {
       const childrenMap = new Map();
       const hasParent = new Set();
@@ -1004,22 +1004,14 @@
         hasParent.add(child);
       }
 
-      // via 도입 전(초기 공유) 데이터 중 계보에 아직 없는 공유자 모으기
       const LEGACY_ROOT = "초기 공유 (via 도입 전)";
       const legacyKids = [];
       for (const [name, st] of senderStatMap.entries()) {
         if (!hasParent.has(name) && !childrenMap.has(name)) {
-          legacyKids.push({
-            name,
-            views: st.views,
-            users: st.users,
-            legacy: true
-          });
+          legacyKids.push({ name, views: st.views, users: st.users, legacy: true });
         }
       }
-      if (legacyKids.length > 0) {
-        childrenMap.set(LEGACY_ROOT, legacyKids);
-      }
+      if (legacyKids.length > 0) childrenMap.set(LEGACY_ROOT, legacyKids);
 
       for (const arr of childrenMap.values()) {
         arr.sort((a, b) => b.views - a.views);
@@ -1040,11 +1032,9 @@
           children.push(buildNode(k.name, k.views, k.users, depth + 1, nextAnc, k.legacy));
         }
 
-        // 루트 본인의 직접 유입 수치 (초기 공유 그룹 제외)
         const ownStat = (depth === 0 && name !== LEGACY_ROOT) ? senderStatMap.get(name) : null;
         const selfViews = depth === 0 ? (ownStat ? ownStat.views : 0) : views;
         const selfUsers = depth === 0 ? (ownStat ? ownStat.users : 0) : users;
-
         const subViews = children.reduce((sum, c) => sum + c.totalViews, 0);
         const subUsers = children.reduce((sum, c) => sum + c.totalUsers, 0);
 
@@ -1064,16 +1054,11 @@
       }
 
       const forest = [];
-      for (const r of roots) {
-        forest.push(buildNode(r, 0, 0, 0, new Set()));
-      }
+      for (const r of roots) forest.push(buildNode(r, 0, 0, 0, new Set()));
       for (const k of childrenMap.keys()) {
-        if (!placed.has(k)) {
-          forest.push(buildNode(k, 0, 0, 0, new Set()));
-        }
+        if (!placed.has(k)) forest.push(buildNode(k, 0, 0, 0, new Set()));
       }
 
-      // 일반 계보를 먼저, 초기 공유 그룹은 맨 아래로 정렬
       forest.sort((a, b) => {
         if (a.isLegacyRoot !== b.isLegacyRoot) return a.isLegacyRoot ? 1 : -1;
         return b.totalViews - a.totalViews;
@@ -1092,6 +1077,9 @@
         statHtml = node.views > 0
           ? `<span>본인 <strong>${fmtNum(node.views)}</strong>회 · 총 <strong>${fmtNum(node.totalViews)}</strong>회 (${fmtNum(node.totalUsers)}명)</span>`
           : `<span>총 확산 <strong>${fmtNum(node.totalViews)}</strong>회 · ${fmtNum(node.totalUsers)}명</span>`;
+      } else if (node.views === 0) {
+        statHtml = `<span style="color:var(--sub);">링크 생성 · 미열람</span>` +
+          (node.subViews > 0 ? `<span class="sub-pill">+하위 ${fmtNum(node.subViews)}회</span>` : "");
       } else {
         statHtml = `<span><strong>${fmtNum(node.views)}</strong>회 · ${fmtNum(node.users)}명</span>` +
           (node.subViews > 0 ? `<span class="sub-pill">+하위 ${fmtNum(node.subViews)}회</span>` : "");
@@ -1116,7 +1104,9 @@
       const isRoot = node.depth === 0;
       const statText = isRoot
         ? `총 <strong>${fmtNum(node.totalViews)}</strong>회 · ${fmtNum(node.totalUsers)}명`
-        : `<strong>${fmtNum(node.views)}</strong>회 · ${fmtNum(node.users)}명`;
+        : (node.views === 0
+            ? `링크 생성 (미열람)`
+            : `<strong>${fmtNum(node.views)}</strong>회 · ${fmtNum(node.users)}명`);
       return `
         <li>
           <div class="org-box ${isRoot ? "is-root" : ""}">
@@ -1140,7 +1130,7 @@
       }
 
       const forest = buildSpreadForest(lastPaths, lastSenders);
-      $("pathSummaryNote").textContent = `${forest.length}개 계보 · 초기 공유 포함`;
+      $("pathSummaryNote").textContent = `${forest.length}개 계보 · 초기/미열람 포함`;
 
       if (pathViewMode === "pyramid") {
         el.innerHTML = `
